@@ -24,12 +24,31 @@ export function toSlug(file) {
   return parts.join('/');
 }
 
-const covers = ['#205ea6', '#1c6c66', '#af3029', '#5e409d', '#536907', '#a02f6f', '#9d4310', '#403e3c'];
+// Tons de tecido de encadernação: luminosidade parecida, todos com contraste acima de 6:1 com branco.
+const covers = ['#1d4f7e', '#1f5c4a', '#923d28', '#6d3356', '#815b1f', '#115968', '#4b5d28', '#52407d'];
 
-const countNotes = (dir) =>
-  fs.readdirSync(dir, { recursive: true }).filter((f) => /\.mdx?$/.test(f) && path.basename(f) !== 'index.md').length;
+const listNotes = (dir) =>
+  fs
+    .readdirSync(dir, { recursive: true })
+    .filter((f) => /\.mdx?$/.test(f) && path.basename(f) !== 'index.md')
+    .sort();
 
-/** Cada pasta com um index.md é um notebook: título, descrição, ícone e cor da capa vêm de lá. */
+/** As pastas de um notebook, com o link para a primeira nota de cada uma. */
+const listChapters = (name) =>
+  fs
+    .readdirSync(path.join(docsDir, name), { withFileTypes: true })
+    .filter((d) => d.isDirectory())
+    .map((d) => d.name)
+    .sort()
+    .map((dir) => ({ dir, notes: listNotes(path.join(docsDir, name, dir)) }))
+    .filter(({ notes }) => notes.length)
+    .map(({ dir, notes }) => ({
+      title: stripOrder(dir),
+      count: notes.length,
+      href: `/${toSlug(`${name}/${dir}/${notes[0]}`)}/`,
+    }));
+
+/** Cada pasta com um index.md é um notebook: título, descrição e capa vêm de lá. */
 export const notebooks = fs
   .readdirSync(docsDir, { withFileTypes: true })
   .filter((d) => d.isDirectory() && fs.existsSync(path.join(docsDir, d.name, 'index.md')))
@@ -44,6 +63,9 @@ export const notebooks = fs
       description: meta.description ?? '',
       icon: meta.icon ?? 'open-book',
       cover: meta.cover ?? covers[i % covers.length],
-      count: countNotes(path.join(docsDir, name)),
+      art: meta.art ?? 'pages',
+      logo: meta.logo,
+      count: listNotes(path.join(docsDir, name)).length,
+      chapters: listChapters(name),
     };
   });

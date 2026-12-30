@@ -88,7 +88,8 @@ function replaceWikilinks(value, notebook, file) {
     const found = find(target.trim(), notebook) ?? find(target.trim(), docsDir);
     if (!found) {
       console.warn(`[notes] link sem destino: ${m[0]} em ${path.relative(docsDir, file.path)}`);
-      nodes.push({ type: 'text', value: text });
+      // Quando a nota existir, isto passa a link sem mexer no texto.
+      nodes.push({ type: 'text', value: text }, { type: 'html', value: ' <span class="unwritten">not written yet</span>' });
     } else if (embed && !found.endsWith('.md')) {
       const url = path.relative(path.dirname(file.path), found);
       nodes.push({ type: 'image', url: encodeURI(url.startsWith('.') ? url : `./${url}`), alt: text });

@@ -1,6 +1,8 @@
 ---
-title: Terraform Associate Notes
+title: Terraform Associate 004 Notes
 description: "Study notes for the HashiCorp Certified: Terraform Associate (004) exam."
+art: graph
+logo: terraform
 icon: seti:terraform
 ---
 
@@ -25,7 +27,7 @@ icon: seti:terraform
 > - Multiple select (number of answers stated)
 > - True / False
 >
-> 🔗 [Exam Overview](https://developer.hashicorp.com/certifications/infrastructure-automation) · [Study Guide](https://developer.hashicorp.com/terraform/tutorials/certification-004/associate-study-004) · [Sample Questions](https://developer.hashicorp.com/terraform/tutorials/certification-004/associate-questions)
+> 🔗 [Exam Overview](https://developer.hashicorp.com/certifications/infrastructure-automation) · [Study Guide](https://developer.hashicorp.com/terraform/tutorials/certification-004/associate-study-004) · [Sample Questions](https://developer.hashicorp.com/terraform/tutorials/certification-004/associate-questions-004)
 
 ---
 
@@ -36,14 +38,18 @@ icon: seti:terraform
 
 | Section | Topics | Exam Obj |
 |---|---|:---:|
-| [[01 - Terraform Foundations]] | IaC concepts, Terraform purpose, core components, HCL basics | 1 · 2 · 3 |
-| [[02 - Core Terraform Workflow]] | Write, Init, Plan, Apply, Destroy | 6 |
-| [[03 - Terraform CLI]] | Essential commands, flags, environment variables | 3 · 4 |
-| [[04 - Terraform Configuration Foundations]] | File structure, HCL blocks, providers, variables, outputs, data sources, meta-arguments | 8 |
-| [[05 - Terraform State]] | State management, backends, locking, remote state | 7 |
-| [[06 - Terraform Modules]] | Module structure, sources, versioning, reuse | 5 |
-| [[07 - Resource Behavior]] | Lifecycle, import, workspaces, provisioners | 4 |
-| [[08 - HCP Terraform]] | Workspaces, VCS integration, remote runs, policy as code | 9 |
+| [[01 - Terraform Foundations]] | IaC concepts, Terraform purpose, core components, HCL basics | 1 · 2 |
+| [[02 - Core Terraform Workflow]] | Write, Init, Plan, Apply, Destroy | 3 |
+| [[03 - Terraform CLI]] | Essential commands, flags, environment variables | 3 |
+| [[04 - Terraform Configuration Foundations]] | File structure, HCL blocks, providers, resources, data sources, variables, outputs | 2 · 4 |
+| [[05 - Terraform State]] | State, remote backends, locking, drift, recovery, workspaces | 6 · 7 |
+| [[06 - Reusable Code]] | Functions, dynamic values, locals, `count`, `for_each` | 4 |
+| [[07 - Refactoring Terraform State]] | `moved`, `removed` and `import` blocks | 6 · 7 |
+| [[08 - Terraform Modules]] | Parent and child modules, versioning, variable scope | 5 |
+| [[09 - Managing Resource Behavior]] | Dependencies, lifecycle rules, validation | 4 |
+| [[10 - Securing Terraform Configuration]] | Sensitive data, encryption, ephemeral values, Vault | 4 |
+| [[11 - Troubleshooting]] | Log levels and debugging | 7 |
+| [[12 - HCP Terraform]] | Workspaces, projects, variable sets, teams, registry, policy as code | 8 |
 
 ---
 
@@ -52,12 +58,11 @@ icon: seti:terraform
 > [!example] Full Objectives Reference
 > | # | Objective |
 > |---|---|
-> | **1** | Understand Infrastructure as Code (IaC) concepts |
-> | **2** | Understand the purpose of Terraform (vs other IaC) |
-> | **3** | Understand Terraform basics |
-> | **4** | Use Terraform outside of core workflow |
-> | **5** | Interact with Terraform modules |
-> | **6** | Use the core Terraform workflow |
-> | **7** | Implement and maintain state |
-> | **8** | Read, generate, and modify configuration |
-> | **9** | Understand HCP Terraform capabilities |
+> | **1** | Infrastructure as Code (IaC) with Terraform |
+> | **2** | Terraform fundamentals |
+> | **3** | Core Terraform workflow |
+> | **4** | Terraform configuration |
+> | **5** | Terraform modules |
+> | **6** | Terraform state management |
+> | **7** | Maintain infrastructure with Terraform |
+> | **8** | HCP Terraform |

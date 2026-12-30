@@ -1,5 +1,140 @@
+/* Letra dos sites Quartz originais. --book é a cor da capa do notebook aberto. */
+:root {
+  --book: #1d4f7e;
+  --shelf: #60472f;
+  --font-display: 'Schibsted Grotesk Variable', sans-serif;
+  --sl-font: 'Source Sans 3 Variable';
+  --sl-font-mono: 'IBM Plex Mono';
+
+  --sl-text-body: 1.125rem;
+  --sl-text-h1: clamp(2.25rem, 1.6rem + 2.4vw, 3.25rem);
+  --sl-text-h2: 1.75rem;
+  --sl-text-h3: 1.3125rem;
+  --sl-text-h4: 1.125rem;
+  --sl-line-height: 1.65;
+  --sl-content-width: 44rem;
+
+  /* Escuro: tinta azulada */
+  --sl-color-white: #f0f4f6;
+  --sl-color-gray-1: #e0e5e9;
+  --sl-color-gray-2: #cbd2d7;
+  --sl-color-gray-3: #98a3aa;
+  --sl-color-gray-4: #545f66;
+  --sl-color-gray-5: #2f3a40;
+  --sl-color-gray-6: #192227;
+  --sl-color-black: #11181d;
+  --sl-color-accent-low: oklch(from var(--book) 0.27 0.05 h);
+  --sl-color-accent: var(--book);
+  /* O mesmo tom da capa, mais claro, para os links se lerem sem perder a cor. */
+  --sl-color-accent-high: oklch(from var(--book) 0.8 0.095 h);
+  --sl-color-bg-nav: var(--sl-color-black);
+  --sl-color-bg-sidebar: var(--sl-color-black);
+  --sl-color-bg-inline-code: #232e34;
+  --code-bg: #192227;
+
+  --aside-note: #8dbce8;
+  --aside-tip: #82c8ae;
+  --aside-caution: #dfb566;
+  --aside-danger: #f09a82;
+}
+:root[data-theme='light'] {
+  /* Claro: papel */
+  --shelf: #9e7853;
+  --sl-color-white: #0f1a20;
+  --sl-color-gray-1: #1d282f;
+  --sl-color-gray-2: #313c44;
+  --sl-color-gray-3: #576269;
+  --sl-color-gray-4: #80878c;
+  --sl-color-gray-5: #d6d4cd;
+  --sl-color-gray-6: #edebe5;
+  --sl-color-gray-7: #f5f3ef;
+  --sl-color-black: #fbfaf7;
+  --sl-color-accent-low: oklch(from var(--book) 0.93 0.03 h);
+  --sl-color-accent: var(--book);
+  --sl-color-accent-high: oklch(from var(--book) 0.35 c h);
+  --sl-color-text-accent: var(--book);
+  --sl-color-bg-inline-code: #edebe5;
+  --code-bg: #f5f3ef;
+
+  --aside-note: #1d4f7e;
+  --aside-tip: #1f5c4a;
+  --aside-caution: #815b1f;
+  --aside-danger: #923d28;
+}
+
+h1,
+h2,
+h3,
+h4,
+.site-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+.site-title {
+  color: var(--sl-color-white);
+}
+.content-panel + .content-panel {
+  border-top: 0;
+  padding-top: 0;
+}
+
+/* Texto das notas */
+.sl-markdown-content :is(h2, h3, h4):not(:where(.not-content *)) {
+  font-weight: 700;
+}
+.sl-markdown-content .sl-heading-wrapper.level-h2:not(:first-child) {
+  margin-top: 2.75rem;
+}
+.sl-markdown-content :is(h2, h3, h4) code:not(:where(.not-content *)) {
+  padding: 0;
+  background: none;
+  font-size: 0.92em;
+  letter-spacing: -0.03em;
+}
+/* As notas usam "---" antes de cada secção; o espaço do título já as separa. */
+.sl-markdown-content hr:not(:where(.not-content *)):has(+ :is(h2, .sl-heading-wrapper)),
+.sl-markdown-content hr:last-child {
+  display: none;
+}
+.sl-markdown-content table:not(:where(.not-content *)) {
+  font-size: 1.0625rem;
+}
+
+/* Caixas de destaque: um tom leve em vez de um bloco de cor */
+.starlight-aside {
+  border-inline-start: 0;
+  border-radius: 0.375rem;
+  padding: 1rem 1.25rem;
+  color: var(--sl-color-text);
+}
+.starlight-aside--note { --tone: var(--aside-note); }
+.starlight-aside--tip { --tone: var(--aside-tip); }
+.starlight-aside--caution { --tone: var(--aside-caution); }
+.starlight-aside--danger { --tone: var(--aside-danger); }
+.starlight-aside[class] {
+  --sl-color-asides-text-accent: var(--tone);
+  background-color: color-mix(in srgb, var(--tone) 11%, transparent);
+}
+
 pre.mermaid {
   background: none;
   border: 0;
+  padding: 0;
   text-align: center;
+  overflow-x: auto;
+}
+
+/* Nota ativa: a cor da capa, nos dois modos */
+.sidebar-content a[aria-current='page'],
+.sidebar-content a[aria-current='page']:is(:hover, :focus) {
+  background-color: var(--book);
+  color: #fff;
+}
+
+/* Links para notas que ainda não existem */
+.unwritten {
+  font-size: var(--sl-text-xs);
+  color: var(--sl-color-gray-3);
+  white-space: nowrap;
 }

@@ -1,0 +1,121 @@
+/* Temas alternativos. O tema Library é o que está em custom.css. */
+
+:root[data-palette='sepia'][data-theme='dark'] {
+  --sl-color-white: #f6eee2;
+  --sl-color-gray-1: #e9dfd0;
+  --sl-color-gray-2: #dccfbd;
+  --sl-color-gray-3: #b3a08a;
+  --sl-color-gray-4: #6d5c4b;
+  --sl-color-gray-5: #45382c;
+  --sl-color-gray-6: #2c231b;
+  --sl-color-black: #211a14;
+  --sl-color-bg-inline-code: #362b21;
+  --code-bg: #1a1410;
+  --shelf: #75563a;
+  --aside-note: #9fbfdc;
+  --aside-tip: #a3c795;
+  --aside-caution: #e2b765;
+  --aside-danger: #f09f85;
+}
+:root[data-palette='sepia'][data-theme='light'] {
+  --sl-color-white: #2a1f14;
+  --sl-color-gray-1: #382b1d;
+  --sl-color-gray-2: #463726;
+  --sl-color-gray-3: #6a5843;
+  --sl-color-gray-4: #8f7d66;
+  --sl-color-gray-5: #d5c4a8;
+  --sl-color-gray-6: #e9dcc5;
+  --sl-color-gray-7: #efe3ce;
+  --sl-color-black: #f4ead8;
+  --sl-color-bg-inline-code: #e7d9bf;
+  --code-bg: #fbf5e9;
+  --shelf: #9b7148;
+  --aside-note: #1d4f7e;
+  --aside-tip: #1f5c4a;
+  --aside-caution: #7a5214;
+  --aside-danger: #8c3520;
+}
+:root[data-palette='nord'][data-theme='dark'] {
+  --sl-color-white: #f3f5f9;
+  --sl-color-gray-1: #e5e9f0;
+  --sl-color-gray-2: #d8dee9;
+  --sl-color-gray-3: #b0bacb;
+  --sl-color-gray-4: #6b7690;
+  --sl-color-gray-5: #4c566a;
+  --sl-color-gray-6: #3b4252;
+  --sl-color-black: #2e3440;
+  --sl-color-bg-inline-code: #3b4353;
+  --code-bg: #262b35;
+  --shelf: #667590;
+  --aside-note: #a5d5e3;
+  --aside-tip: #bddbab;
+  --aside-caution: #ebcb8b;
+  --aside-danger: #f3b6bb;
+}
+:root[data-palette='nord'][data-theme='light'] {
+  --sl-color-white: #242933;
+  --sl-color-gray-1: #343b49;
+  --sl-color-gray-2: #3b4252;
+  --sl-color-gray-3: #525d72;
+  --sl-color-gray-4: #7b879c;
+  --sl-color-gray-5: #c9d2df;
+  --sl-color-gray-6: #e3e8f0;
+  --sl-color-gray-7: #e9edf4;
+  --sl-color-black: #f1f4f8;
+  --sl-color-bg-inline-code: #dfe5ee;
+  --code-bg: #fcfdfe;
+  --shelf: #8496b3;
+  --aside-note: #2f5c8f;
+  --aside-tip: #3c6338;
+  --aside-caution: #775713;
+  --aside-danger: #9a3440;
+}
+:root[data-palette='contrast'][data-theme='dark'] {
+  --sl-color-white: #ffffff;
+  --sl-color-gray-1: #ffffff;
+  --sl-color-gray-2: #ffffff;
+  --sl-color-gray-3: #d9d9d9;
+  --sl-color-gray-4: #a6a6a6;
+  --sl-color-gray-5: #8c8c8c;
+  --sl-color-gray-6: #141414;
+  --sl-color-black: #000000;
+  --sl-color-bg-inline-code: #262626;
+  --code-bg: #000000;
+  --shelf: #a07a50;
+  --aside-note: #9ccbff;
+  --aside-tip: #93e2bf;
+  --aside-caution: #ffd074;
+  --aside-danger: #ffb3a1;
+  --sl-color-hairline-light: var(--sl-color-gray-5);
+  --sl-color-hairline: var(--sl-color-gray-5);
+  --sl-color-accent-high: oklch(from var(--book) 0.88 0.08 h);
+}
+:root[data-palette='contrast'][data-theme='light'] {
+  --sl-color-white: #000000;
+  --sl-color-gray-1: #000000;
+  --sl-color-gray-2: #000000;
+  --sl-color-gray-3: #333333;
+  --sl-color-gray-4: #595959;
+  --sl-color-gray-5: #6e6e6e;
+  --sl-color-gray-6: #f0f0f0;
+  --sl-color-gray-7: #f5f5f5;
+  --sl-color-black: #ffffff;
+  --sl-color-bg-inline-code: #ebebeb;
+  --code-bg: #ffffff;
+  --shelf: #7a5733;
+  --aside-note: #0b3c69;
+  --aside-tip: #0d4534;
+  --aside-caution: #5c3c05;
+  --aside-danger: #75230f;
+  --sl-color-hairline-light: var(--sl-color-gray-5);
+  --sl-color-hairline: var(--sl-color-gray-5);
+  --sl-color-text-accent: oklch(from var(--book) 0.35 c h);
+}
+
+/* Em alto contraste, as caixas de destaque ganham contorno. */
+:root[data-palette='contrast'] .starlight-aside {
+  border: 1px solid var(--tone);
+}
+:root[data-palette='contrast'] .sl-markdown-content a:not(:where(.not-content *)) {
+  text-decoration-thickness: 2px;
+}

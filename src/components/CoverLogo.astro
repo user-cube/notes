@@ -1,0 +1,24 @@
+---
+/** O logo do notebook, a branco. Os ficheiros estão em src/assets/logos. */
+interface Props {
+  name: string;
+}
+const files = import.meta.glob<string>('../assets/logos/*.svg', { query: '?raw', import: 'default', eager: true });
+const svg = files[`../assets/logos/${Astro.props.name}.svg`];
+if (!svg) throw new Error(`Falta o logo src/assets/logos/${Astro.props.name}.svg`);
+---
+
+<span class="logo" aria-hidden="true" set:html={svg} />
+
+<style>
+  .logo {
+    display: grid;
+    place-items: center;
+  }
+  .logo :global(svg) {
+    display: block;
+    width: var(--logo-width, 62%);
+    height: auto;
+    max-height: var(--logo-height, 8rem);
+  }
+</style>

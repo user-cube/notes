@@ -2,6 +2,8 @@
 title: AWS Network Fundamentals Notes
 description: "Personal study notes on AWS networking concepts, services, and best practices."
 shortTitle: AWS Networking
+art: network
+logo: aws
 icon: server
 ---
 

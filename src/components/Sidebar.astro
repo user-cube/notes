@@ -1,22 +1,68 @@
 ---
-import { Icon } from '@astrojs/starlight/components';
 import Default from '@astrojs/starlight/components/Sidebar.astro';
+import { Icon } from '@astrojs/starlight/components';
+import CoverLogo from './CoverLogo.astro';
+import { notebooks } from '../lib/notebooks.mjs';
+
+const notebook = notebooks.find((n) => n.id === Astro.locals.starlightRoute.id.split('/')[0]);
 ---
 
 <a class="back" href="/"><Icon name="left-arrow" size="1rem" />Library</a>
+{
+  notebook && (
+    <a class="book" href={`/${notebook.id}/`}>
+      <span class="cover">{notebook.logo && <CoverLogo name={notebook.logo} />}</span>
+      <span>
+        <strong>{notebook.shortTitle}</strong>
+        {notebook.count} notes
+      </span>
+    </a>
+  )
+}
 <Default />
 
 <style>
+  a {
+    text-decoration: none;
+  }
   .back {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
     padding: 0.375rem 0;
     font-size: var(--sl-text-sm);
-    color: var(--sl-color-text-accent);
-    text-decoration: none;
+    color: var(--sl-color-gray-2);
   }
   .back:hover {
-    text-decoration: underline;
+    color: var(--sl-color-white);
+  }
+  .book {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-block: 0.75rem 0.5rem;
+    font-size: var(--sl-text-sm);
+    line-height: 1.35;
+    color: var(--sl-color-gray-3);
+  }
+  .cover {
+    --logo-width: 1.125rem;
+    --logo-height: 1.25rem;
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 2rem;
+    padding-left: 0.3125rem;
+    color: #fff;
+    aspect-ratio: 5 / 7;
+    border-radius: 0.125rem 0.1875rem 0.1875rem 0.125rem;
+    background: linear-gradient(to right, rgb(0 0 0 / 0.28) 0.3125rem, transparent 0.3125rem) var(--book);
+  }
+  strong {
+    display: block;
+    font-family: var(--font-display);
+    font-size: var(--sl-text-lg);
+    line-height: 1.2;
+    color: var(--sl-color-white);
   }
 </style>

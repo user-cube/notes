@@ -7,6 +7,21 @@ const notebook = notebooks.find((n) => id.startsWith(`${n.id}/`));
 ---
 
 <Default><slot /></Default>
+<p class="trademarks not-content">
+  <a href="/changelog/">Changelog</a><br />
+  {
+    /* A página inicial já tem este aviso numa secção própria. */
+    id !== '' && id !== 'index' && (
+      <>
+        All notes are handwritten in Portuguese for my own study. They are then translated and improved by AI, to make them easier to
+        read and to give more context to readers who haven't taken the courses.
+        <br />
+      </>
+    )
+  }
+  Personal study notes, not affiliated with or endorsed by AWS, HashiCorp or the Linux Foundation. Product names and logos are
+  trademarks of their owners.
+</p>
 {notebook && <span id="note-info" hidden data-title={entry.data.title} data-notebook={notebook.shortTitle} />}
 
 <script>
@@ -24,7 +39,28 @@ const notebook = notebooks.find((n) => id.startsWith(`${n.id}/`));
     const sources = diagrams.map((el) => el.textContent ?? '');
     const render = async () => {
       const dark = document.documentElement.dataset.theme === 'dark';
-      mermaid.initialize({ startOnLoad: false, theme: dark ? 'dark' : 'neutral' });
+      const css = getComputedStyle(document.documentElement);
+      const color = (name: string) => css.getPropertyValue(name).trim();
+      mermaid.initialize({
+        startOnLoad: false,
+        theme: 'base',
+        fontFamily: "'Source Sans 3 Variable', sans-serif",
+        themeVariables: {
+          darkMode: dark,
+          background: color('--sl-color-black'),
+          primaryColor: color('--sl-color-gray-6'),
+          primaryTextColor: color('--sl-color-white'),
+          primaryBorderColor: color('--sl-color-gray-3'),
+          lineColor: color('--sl-color-gray-3'),
+          textColor: color('--sl-color-gray-2'),
+          secondaryColor: color('--sl-color-gray-5'),
+          tertiaryColor: color('--sl-color-black'),
+          noteBkgColor: color('--sl-color-gray-5'),
+          noteTextColor: color('--sl-color-white'),
+          noteBorderColor: color('--sl-color-gray-4'),
+          fontSize: '17px',
+        },
+      });
       diagrams.forEach((el, i) => {
         el.removeAttribute('data-processed');
         el.textContent = sources[i];
@@ -32,6 +68,18 @@ const notebook = notebooks.find((n) => id.startsWith(`${n.id}/`));
       await mermaid.run({ nodes: diagrams });
     };
     await render();
-    new MutationObserver(render).observe(document.documentElement, { attributeFilter: ['data-theme'] });
+    new MutationObserver(render).observe(document.documentElement, { attributeFilter: ['data-theme', 'data-palette'] });
   }
 </script>
+
+<style>
+  .trademarks {
+    margin-top: 2.5rem;
+    font-size: var(--sl-text-xs);
+    line-height: 1.5;
+    color: var(--sl-color-gray-3);
+  }
+  .trademarks a {
+    color: var(--sl-color-gray-2);
+  }
+</style>
