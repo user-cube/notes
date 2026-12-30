@@ -1,0 +1,37 @@
+---
+import Default from '@astrojs/starlight/components/Footer.astro';
+import { notebooks } from '../lib/notebooks.mjs';
+
+const { id, entry } = Astro.locals.starlightRoute;
+const notebook = notebooks.find((n) => id.startsWith(`${n.id}/`));
+---
+
+<Default><slot /></Default>
+{notebook && <span id="note-info" hidden data-title={entry.data.title} data-notebook={notebook.shortTitle} />}
+
+<script>
+  const info = document.querySelector<HTMLElement>('#note-info');
+  if (info) {
+    const { title, notebook } = info.dataset;
+    try {
+      localStorage.setItem('last-note', JSON.stringify({ path: location.pathname, title, notebook }));
+    } catch {}
+  }
+
+  const diagrams = [...document.querySelectorAll<HTMLElement>('pre.mermaid')];
+  if (diagrams.length) {
+    const { default: mermaid } = await import('mermaid');
+    const sources = diagrams.map((el) => el.textContent ?? '');
+    const render = async () => {
+      const dark = document.documentElement.dataset.theme === 'dark';
+      mermaid.initialize({ startOnLoad: false, theme: dark ? 'dark' : 'neutral' });
+      diagrams.forEach((el, i) => {
+        el.removeAttribute('data-processed');
+        el.textContent = sources[i];
+      });
+      await mermaid.run({ nodes: diagrams });
+    };
+    await render();
+    new MutationObserver(render).observe(document.documentElement, { attributeFilter: ['data-theme'] });
+  }
+</script>

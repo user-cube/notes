@@ -1,0 +1,115 @@
+---
+import { Icon } from '@astrojs/starlight/components';
+import { notebooks } from '../lib/notebooks.mjs';
+---
+
+<ul class="library not-content" role="list">
+  {
+    notebooks.map((book) => (
+      <li>
+        <a href={`/${book.id}/`} style={`--cover: ${book.cover}`}>
+          <Icon name={book.icon as any} size="1.75rem" />
+          <span class="title">{book.shortTitle}</span>
+          <span class="description">{book.description}</span>
+          <span class="count">{book.count} notes</span>
+        </a>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .library {
+    list-style: none;
+    padding: 0;
+    margin: 2rem 0 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(12.5rem, 1fr));
+    row-gap: 3rem;
+    overflow-x: clip;
+  }
+  li {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    padding-inline: 0.75rem;
+    border-bottom: 0.625rem solid var(--shelf);
+    --shelf: #b89a72;
+  }
+  :global([data-theme='dark']) li {
+    --shelf: #5a4630;
+  }
+  /* A prateleira continua até ao fim da linha, mesmo sem mais livros. */
+  li:last-child::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 100%;
+    width: 100vw;
+    height: 0.625rem;
+    background: var(--shelf);
+  }
+  a {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 14rem;
+    aspect-ratio: 3 / 4;
+    padding: 1.25rem 1rem 1rem 1.75rem;
+    border-radius: 3px 8px 0 3px;
+    background: linear-gradient(to right, rgb(0 0 0 / 0.28) 0.7rem, transparent 0.7rem) var(--cover);
+    color: #fffcf0;
+    text-decoration: none;
+    transition: transform 0.18s ease-out;
+  }
+  a:hover,
+  a:focus-visible {
+    transform: translateY(-0.625rem);
+  }
+  a:focus-visible {
+    outline: 3px solid var(--sl-color-text-accent);
+    outline-offset: 3px;
+  }
+  .title {
+    margin-top: 0.75rem;
+    font-family: ui-serif, 'Iowan Old Style', Georgia, serif;
+    font-size: 1.375rem;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+  .description {
+    margin-top: 0.5rem;
+    font-size: 0.8125rem;
+    line-height: 1.4;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
+    overflow: hidden;
+  }
+  .count {
+    margin-top: auto;
+    font-size: 0.8125rem;
+  }
+  @media (max-width: 30rem) {
+    .library {
+      grid-template-columns: 1fr 1fr;
+    }
+    li {
+      padding-inline: 0.375rem;
+    }
+    a {
+      padding: 0.875rem 0.625rem 0.75rem 1.25rem;
+    }
+    .title {
+      font-size: 1.0625rem;
+    }
+    .description {
+      display: none;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    a {
+      transition: none;
+    }
+  }
+</style>

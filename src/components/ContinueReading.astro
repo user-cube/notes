@@ -1,0 +1,45 @@
+---
+import { Icon } from '@astrojs/starlight/components';
+---
+
+<a class="continue not-content" id="continue-reading" href="/" hidden>
+  <Icon name="open-book" size="1.25rem" />
+  <span>Continue reading: <strong></strong></span>
+</a>
+
+<script>
+  // Guardado pelo Footer em cada nota; nunca sai deste browser.
+  const link = document.querySelector<HTMLAnchorElement>('#continue-reading');
+  try {
+    const last = JSON.parse(localStorage.getItem('last-note') ?? 'null');
+    if (link && last?.title && /^\/[^/\\]/.test(last.path)) {
+      link.href = last.path;
+      link.querySelector('strong')!.textContent = `${last.notebook} › ${last.title}`;
+      link.hidden = false;
+    }
+  } catch {}
+</script>
+
+<style>
+  .continue {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    margin-top: 1rem;
+    padding: 0.625rem 0.875rem;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 0.5rem;
+    color: var(--sl-color-text);
+    text-decoration: none;
+  }
+  .continue[hidden] {
+    display: none;
+  }
+  .continue:hover {
+    border-color: var(--sl-color-text-accent);
+  }
+  .continue strong {
+    color: var(--sl-color-white);
+    font-weight: 600;
+  }
+</style>
