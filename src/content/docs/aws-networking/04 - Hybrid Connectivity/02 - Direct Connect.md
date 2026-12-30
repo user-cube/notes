@@ -14,7 +14,18 @@ tags:
 
 ## Architecture
 
-![Comparison of Site-to-Site VPN routing through the public internet vs Direct Connect using a dedicated private link through the AWS backbone](/diagrams/direct-connect-vs-vpn.png)
+```mermaid
+flowchart TB
+
+accDescr: Comparison of Site-to-Site VPN routing through the public internet vs Direct Connect using a dedicated private link through the AWS backbone
+
+subgraph P[Site-to-Site VPN]
+  O1[Data centre] <-->|IPSec tunnel| I1((Public<br/>internet)) <-->|IPSec tunnel| V1[VPC]
+end
+subgraph X[Direct Connect]
+  O2[Data centre] <-->|dedicated link| L2[Direct Connect<br/>Location] <-->|AWS backbone| V2[VPC]
+end
+```
 
 ---
 

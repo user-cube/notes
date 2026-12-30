@@ -8,6 +8,9 @@ import { remarkObsidian } from './src/lib/remark-obsidian.mjs';
 
 export default defineConfig({
   site: 'https://notes.ruicoelho.dev',
+  // Always the same port: if it is taken, fail instead of moving to the next one.
+  server: { port: 4321 },
+  vite: { server: { strictPort: true }, preview: { strictPort: true } },
   markdown: { processor: unified({ remarkPlugins: [remarkObsidian] }) },
   integrations: [
     starlight({

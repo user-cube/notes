@@ -22,7 +22,39 @@ At the same time, external users should not be able to initiate connections to t
 
 ## Architecture
 
-![VPC with public and private subnets across two Availability Zones, each with a NAT Gateway](/diagrams/vpc-nat-gateway.png)
+```mermaid
+flowchart BT
+
+accDescr: VPC with public and private subnets across two Availability Zones, each with a NAT Gateway
+
+IGW[Internet Gateway] --> I((Internet))
+
+subgraph VPC
+  subgraph A[Availability Zone A]
+    subgraph PA[Public subnet A]
+      NA[NAT Gateway A]
+    end
+    subgraph RA[Private subnet A]
+      EA[EC2 instances]
+    end
+  end
+  subgraph B[Availability Zone B]
+    subgraph PB[Public subnet B]
+      NB[NAT Gateway B]
+    end
+    subgraph RB[Private subnet B]
+      EB[EC2 instances]
+    end
+  end
+end
+
+EA -->|0.0.0.0/0| NA
+EB -->|0.0.0.0/0| NB
+NA --> IGW
+NB --> IGW
+```
+
+The arrows show who starts the connection. Responses come back by the same path.
 
 ---
 
