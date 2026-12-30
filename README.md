@@ -51,7 +51,7 @@ npm run build
 npm run preview
 ```
 
-After a build, `npm run check` looks for broken links and images.
+After a build, `npm run check` looks for broken links and images. Every pull request runs both.
 
 ## Write a note
 
