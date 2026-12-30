@@ -12,6 +12,7 @@ export default defineConfig({
   integrations: [
     starlight({
       title: "Rui's notes",
+      lastUpdated: true, // data do último commit de cada nota
       favicon: '/favicon.svg',
       customCss: ['./src/styles/custom.css'],
       routeMiddleware: './src/routeData.ts',

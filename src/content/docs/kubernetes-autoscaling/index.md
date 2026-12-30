@@ -1,6 +1,7 @@
 ---
 title: Kubernetes Autoscaling Notes
 description: "Study notes on Kubernetes autoscaling mechanisms — HPA, VPA, CPA, Pod Priority, Cluster Autoscaler, and KEDA."
+icon: analytics
 ---
 
 > [!abstract] Kubernetes Autoscaling

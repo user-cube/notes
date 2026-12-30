@@ -1,6 +1,7 @@
 ---
 title: Terraform Associate Notes
 description: "Study notes for the HashiCorp Certified: Terraform Associate (004) exam."
+icon: seti:terraform
 ---
 
 > [!abstract] HashiCorp Certified: Terraform Associate (004)

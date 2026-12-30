@@ -1,6 +1,7 @@
 ---
 title: Linux Notes
 description: "Personal study notes on Linux concepts, commands, and system administration."
+icon: linux
 ---
 
 > [!abstract] Linux Notes
