@@ -43,3 +43,24 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+  # Reads the commits since the last release and publishes a new one on GitHub when they need it: see .releaserc.json.
+  release:
+    needs: build
+    if: github.ref == 'refs/heads/main' && github.repository == 'user-cube/notes'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # every commit and tag
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26
+      # This job can write to the repository, so every package comes from a lockfile and none runs a script when installed.
+      - run: npm ci --prefix .github/release --ignore-scripts
+      - run: .github/release/node_modules/.bin/semantic-release
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
