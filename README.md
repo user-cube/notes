@@ -59,6 +59,19 @@ Notes are Markdown files in `src/content/docs/`, which also opens as an [Obsidia
 - Obsidian syntax works: `> [!tip]` callouts, `[[links]]` and `![[images]]`. So do `mermaid` diagrams
 - A `[[link]]` to a note that doesn't exist yet is marked as "not written yet", and becomes a link once you create it
 
+## Versions
+
+Each merge to `main` publishes the site. If the changes need it, it also creates a [release](https://github.com/user-cube/notes/releases) with a new version, based on the commit messages:
+
+| Commit | Example | Version |
+|---|---|---|
+| `feat` | `feat(kcna): add storage notes` | 1.2.0 → 1.3.0 |
+| `fix` | `fix(linux): correct the chmod example` | 1.2.0 → 1.2.1 |
+| `feat!`, or `BREAKING CHANGE:` in the message | `feat!: change the address of the notes` | 1.2.0 → 2.0.0 |
+| `docs`, `chore`, `ci` and others | `docs: update the README` | No new version |
+
+Pull requests are merged with squash, so the title of the pull request is the commit message that counts.
+
 ## Add a book
 
 Create a folder in `src/content/docs/` with an `index.md`, then restart `npm run dev`:
@@ -97,3 +110,4 @@ Built with [Astro](https://astro.build) and [Starlight](https://starlight.astro.
 | Themes, each in light and dark | `src/lib/palettes.mjs`, `src/styles/palettes.css`, `src/styles/custom.css` |
 | Book opening animation | `src/styles/open-book.css` |
 | Changelog, generated from the git history | `src/lib/changelog.mjs` |
+| Versions and releases | `.releaserc.json`, `.github/workflows/deploy.yml` |
