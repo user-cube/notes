@@ -24,7 +24,16 @@ Supported protocols:
 
 ## Architecture
 
-![Application Load Balancer routing HTTPS traffic to three target groups based on URL path rules](/diagrams/alb-routing.png)
+```mermaid
+flowchart LR
+
+accDescr: Application Load Balancer routing HTTPS traffic to three target groups based on URL path rules
+
+C[Clients] -->|HTTPS| L[Application<br/>Load Balancer]
+L -->|/api/*| T1[Target group<br/>API]
+L -->|/images/*| T2[Target group<br/>Images]
+L -->|default rule| T3[Target group<br/>Web]
+```
 
 ---
 

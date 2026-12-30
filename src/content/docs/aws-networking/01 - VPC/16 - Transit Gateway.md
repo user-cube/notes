@@ -14,7 +14,16 @@ tags:
 
 ## Architecture
 
-![Transit Gateway connecting three VPCs and an on-premises data centre via VPN](/diagrams/transit-gateway.png)
+```mermaid
+flowchart TB
+
+accDescr: Transit Gateway connecting three VPCs and an on-premises data centre via VPN
+
+A[VPC A] <-->|VPC attachment| T[Transit Gateway]
+B[VPC B] <-->|VPC attachment| T
+C[VPC C] <-->|VPC attachment| T
+T <-->|VPN attachment| D[On-premises<br/>data centre]
+```
 
 ---
 

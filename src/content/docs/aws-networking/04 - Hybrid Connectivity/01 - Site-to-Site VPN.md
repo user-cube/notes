@@ -14,7 +14,27 @@ tags:
 
 ## Architecture
 
-![Site-to-Site VPN with two IPSec tunnels between on-premises and AWS Virtual Private Gateway, one per Availability Zone](/diagrams/site-to-site-vpn.png)
+```mermaid
+flowchart LR
+
+accDescr: Site-to-Site VPN with two IPSec tunnels between on-premises and AWS Virtual Private Gateway, one per Availability Zone
+
+subgraph O[On-premises]
+  S[Servers] <--> CG[Customer Gateway<br/>device]
+end
+subgraph AWS
+  subgraph VG[Virtual Private Gateway]
+    E1[Endpoint<br/>AZ A]
+    E2[Endpoint<br/>AZ B]
+  end
+  V[VPC]
+end
+
+CG <-->|IPSec tunnel 1| E1
+CG <-->|IPSec tunnel 2| E2
+E1 <--> V
+E2 <--> V
+```
 
 ---
 

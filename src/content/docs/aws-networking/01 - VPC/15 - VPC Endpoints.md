@@ -94,8 +94,18 @@ Example — restrict an S3 Gateway Endpoint to a specific bucket:
 
 ## Without vs With VPC Endpoints
 
-![Side-by-side comparison: EC2 routing to S3 via NAT Gateway and Internet Gateway vs directly via a VPC Gateway Endpoint](/diagrams/vpc-endpoints.png)
+```mermaid
+flowchart TB
 
+accDescr: Side-by-side comparison: EC2 routing to S3 via NAT Gateway and Internet Gateway vs directly via a VPC Gateway Endpoint
+
+subgraph W[Without endpoint]
+  E1[EC2<br/>private subnet] --> N1[NAT Gateway] --> G1[Internet Gateway] --> S1[(S3)]
+end
+subgraph X[With Gateway Endpoint]
+  E2[EC2<br/>private subnet] --> V2[Gateway Endpoint] --> S2[(S3)]
+end
+```
 
 ```
 Without endpoint:
