@@ -29,7 +29,7 @@ export const collections = {
   docs: defineCollection({
     loader: notesLoader(),
     schema: docsSchema({
-      extend: z.object({ tags: z.array(z.string()).optional(), icon: z.string().optional(), cover: z.string().optional(), shortTitle: z.string().optional(), art: z.string().optional(), logo: z.string().optional() }),
+      extend: z.object({ tags: z.array(z.string()).optional(), icon: z.string().optional(), cover: z.string().optional(), shortTitle: z.string().optional(), art: z.string().optional(), logo: z.string().optional(), shelf: z.string().optional(), order: z.number().optional() }),
     }),
   }),
 };

@@ -2,6 +2,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { parse } from 'yaml';
 
+/** Um livro ainda sem notas aparece como rascunho. */
+export const countLabel = (n) => (n === 0 ? 'Draft' : n === 1 ? '1 note' : `${n} notes`);
+
 export const docsDir = path.resolve('src/content/docs');
 
 /** "01 - The Shell" -> "The Shell". O número só serve para ordenar os ficheiros. */
@@ -65,7 +68,23 @@ export const notebooks = fs
       cover: meta.cover ?? covers[i % covers.length],
       art: meta.art ?? 'pages',
       logo: meta.logo,
+      shelf: meta.shelf ?? 'Other',
+      order: meta.order ?? 99,
       count: listNotes(path.join(docsDir, name)).length,
       chapters: listChapters(name),
     };
   });
+
+// Prateleiras da página inicial, por esta ordem. As que não estiverem aqui aparecem no fim.
+const shelfOrder = ['Kubernetes', 'Cloud & Infrastructure'];
+const rank = (name) => (shelfOrder.includes(name) ? shelfOrder.indexOf(name) : shelfOrder.length);
+
+/** Os notebooks agrupados pelo campo `shelf` e, dentro de cada prateleira, por `order` e título. */
+export const shelves = [...new Set(notebooks.map((n) => n.shelf))]
+  .sort((a, b) => rank(a) - rank(b) || a.localeCompare(b))
+  .map((name) => ({
+    name,
+    books: notebooks
+      .filter((n) => n.shelf === name)
+      .sort((a, b) => a.order - b.order || a.shortTitle.localeCompare(b.shortTitle)),
+  }));

@@ -3,6 +3,8 @@ title: Kubernetes Autoscaling Notes
 description: "Study notes on Kubernetes autoscaling mechanisms — HPA, VPA, CPA, Pod Priority, Cluster Autoscaler, and KEDA."
 art: scaling
 logo: kubernetes
+shelf: Kubernetes
+cover: "#1f5c4a"
 icon: analytics
 ---
 

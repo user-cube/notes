@@ -1,0 +1,29 @@
+# The site fills in "note" and the title through the link: keep the file name and the ids in step with src/lib/issues.mjs.
+name: Problem in a note
+description: Something is wrong, confusing or out of date
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The quickest way is "Report a problem" at the end of any note in the site: it fills in the note for you.
+        **Never include content from a real exam.**
+  - type: input
+    id: note
+    attributes:
+      label: Note
+      description: Its address in the site, or its title
+      placeholder: https://notes.ruicoelho.dev/linux/linux-basics/the-shell/
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong, and what should it say?
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Official page that supports it
+      placeholder: https://kubernetes.io/docs/

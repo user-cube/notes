@@ -22,6 +22,7 @@ export default defineConfig({
         '@fontsource/ibm-plex-mono/400.css',
         './src/styles/custom.css',
         './src/styles/palettes.css',
+        './src/styles/open-book.css',
       ],
       expressiveCode: {
         themes: ['github-dark', 'github-light'],
@@ -42,6 +43,26 @@ export default defineConfig({
         {
           tag: 'script',
           content: `try{const p=localStorage.getItem('palette');if(${JSON.stringify(palettes.map((p) => p.id))}.includes(p))document.documentElement.dataset.palette=p}catch{}`,
+        },
+        // Animação de abrir o livro (src/styles/open-book.css). Tem de vir no HTML para chegar a tempo.
+        {
+          tag: 'style',
+          content: '@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }',
+        },
+        // Página aberta a partir de uma capa: passa as medidas da capa à animação. As outras não animam.
+        {
+          tag: 'script',
+          content: `addEventListener('pagereveal',(e)=>{if(!e.viewTransition)return;let b;try{b=JSON.parse(sessionStorage.getItem('open-book'));sessionStorage.removeItem('open-book')}catch{}if(!b||b.path!==location.pathname)return e.viewTransition.skipTransition();const s=Math.max(b.w/innerWidth,b.h/innerHeight),r=document.documentElement.style,v={x:b.x+'px',y:b.y+'px',w:b.w+'px',h:b.h+'px',scale:s,'clip-x':100-b.w/s/innerWidth*100+'%','clip-y':100-b.h/s/innerHeight*100+'%'};for(const k in v)r.setProperty('--book-'+k,v[k])})`,
+        },
+        // Estatísticas (Umami). `data-domains` ignora visitas em localhost.
+        {
+          tag: 'script',
+          attrs: {
+            defer: true,
+            src: 'https://stats.ruicoelho.dev/script.js',
+            'data-website-id': 'e5721b3b-8f4f-43d3-ab8e-07540ad0718b',
+            'data-domains': 'notes.ruicoelho.dev',
+          },
         },
       ],
       routeMiddleware: './src/routeData.ts',

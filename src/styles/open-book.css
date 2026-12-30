@@ -1,0 +1,50 @@
+/*
+ * Abrir um livro: a capa roda na lombada e a página verdadeira cresce de dentro dela.
+ * É uma View Transition entre páginas. Os browsers sem suporte navegam normalmente.
+ * As medidas --book-* vêm da capa clicada (Library.astro) e são postas na página nova por astro.config.mjs.
+ * A regra @view-transition também está lá: tem de vir no HTML, senão às vezes chega tarde e não anima.
+ */
+
+:root {
+  --open-duration: 900ms;
+}
+
+::view-transition-old(root) {
+  animation: none;
+}
+::view-transition-new(root) {
+  mix-blend-mode: normal;
+  transform-origin: 0 0;
+  animation: open-page var(--open-duration) both;
+}
+::view-transition-group(book) {
+  width: var(--book-w);
+  height: var(--book-h);
+  transform-origin: 0 50%;
+  animation: open-cover calc(var(--open-duration) * 0.55) cubic-bezier(0.45, 0, 0.7, 0.6) both;
+}
+::view-transition-old(book) {
+  animation: none;
+}
+
+@keyframes open-cover {
+  from {
+    transform: translate(var(--book-x), var(--book-y)) perspective(1200px) rotateY(0deg);
+  }
+  to {
+    transform: translate(var(--book-x), var(--book-y)) perspective(1200px) rotateY(-90deg);
+  }
+}
+/* A página espera, do tamanho da capa, até o livro estar quase aberto. */
+@keyframes open-page {
+  0%,
+  52% {
+    transform: translate(var(--book-x), var(--book-y)) scale(var(--book-scale));
+    clip-path: inset(0 var(--book-clip-x) var(--book-clip-y) 0);
+    animation-timing-function: cubic-bezier(0.3, 0, 0.1, 1);
+  }
+  100% {
+    transform: none;
+    clip-path: inset(0);
+  }
+}

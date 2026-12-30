@@ -1,11 +1,28 @@
 ---
 import Default from '@astrojs/starlight/components/Footer.astro';
+import { issueUrl } from '../lib/issues.mjs';
 import { notebooks } from '../lib/notebooks.mjs';
 
 const { id, entry } = Astro.locals.starlightRoute;
 const notebook = notebooks.find((n) => id.startsWith(`${n.id}/`));
+const note = notebook && {
+  title: entry.data.title,
+  book: notebook.shortTitle,
+  url: new URL(Astro.url.pathname, Astro.site).href,
+};
 ---
 
+{
+  note && (
+    <aside class="feedback not-content" aria-label="Feedback">
+      <p>Found a mistake, or something that could be better?</p>
+      <div>
+        <a href={issueUrl('note', note)}>Report a problem</a>
+        <a href={issueUrl('idea', note)}>Suggest an improvement</a>
+      </div>
+    </aside>
+  )
+}
 <Default><slot /></Default>
 <p class="trademarks not-content">
   <a href="/changelog/">Changelog</a><br />
@@ -73,6 +90,41 @@ const notebook = notebooks.find((n) => id.startsWith(`${n.id}/`));
 </script>
 
 <style>
+  .feedback {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1.5rem;
+    margin-block: 3rem 1.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--sl-color-hairline-light);
+    font-size: var(--sl-text-sm);
+  }
+  .feedback p {
+    margin: 0;
+    color: var(--sl-color-gray-2);
+  }
+  .feedback div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .feedback a {
+    padding: 0.4375rem 0.875rem;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 0.375rem;
+    color: var(--sl-color-white);
+    text-decoration: none;
+  }
+  .feedback a:hover {
+    border-color: var(--sl-color-gray-3);
+  }
+  @media print {
+    .feedback {
+      display: none;
+    }
+  }
   .trademarks {
     margin-top: 2.5rem;
     font-size: var(--sl-text-xs);

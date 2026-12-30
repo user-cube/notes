@@ -1,49 +1,95 @@
-# Notes
+# Rui's notes
 
-Notas de estudo em Markdown, publicadas com [Starlight](https://starlight.astro.build).
+My study notes on Kubernetes, cloud, Linux and Terraform, all in one place. Each topic is a book on the shelf.
 
-## Ver no Mac
+**Read them at [notes.ruicoelho.dev](https://notes.ruicoelho.dev).**
 
-    npm install
-    npm run dev
+![The library: one book per topic, grouped by shelf](docs/library.png)
 
-Abre http://localhost:4321. As alterações às notas aparecem ao gravar.
+![A note in dark mode, with the chapters on the left and a diagram](docs/note.png)
 
-## Editar
+## About these notes
 
-- As notas estão em `src/content/docs/`. Podes abrir essa pasta como vault no Obsidian.
-- O prefixo `01 - ` define a ordem e não aparece no site.
-- Funcionam: `> [!tip]`, `[[links]]`, `![[imagens]]` e blocos `mermaid`.
+All notes are handwritten in Portuguese for my own study. They are then translated and improved by AI, to make them easier to read and to give more context to readers who haven't taken the courses.
 
-## Novo notebook
+They are personal study notes, not affiliated with or endorsed by AWS, HashiCorp or the Linux Foundation. Product names and logos are trademarks of their owners.
 
-1. Cria uma pasta em `src/content/docs/`, por exemplo `docker/`.
-2. Cria lá um `index.md` com `title`, `description` e, se quiseres, `shortTitle` (título curto), `cover` (cor da capa, por exemplo `"#205ea6"`) `logo` (nome de um SVG em `src/assets/logos`, com `fill="currentColor"`) e `art` (desenho usado quando não há logo: `network`, `scaling`, `tree`, `graph` ou `pages`).
-3. Reinicia o `npm run dev`.
+## Books
 
-## Temas
+| Shelf | Book | Status |
+|---|---|---|
+| Kubernetes | [KCNA](src/content/docs/kcna/index.md) | Draft |
+| Kubernetes | [Kubernetes Autoscaling](src/content/docs/kubernetes-autoscaling/index.md) | Available |
+| Cloud & Infrastructure | [AWS Networking](src/content/docs/aws-networking/index.md) | Available |
+| Cloud & Infrastructure | [Linux](src/content/docs/linux/index.md) | Available |
+| Cloud & Infrastructure | [Terraform Associate 004](src/content/docs/terraform-associate/index.md) | Available |
 
-O menu no topo tem 4 temas, cada um com versão clara e escura. As cores estão em
-`src/styles/palettes.css` (o tema Library está em `custom.css`) e a lista em `src/lib/palettes.mjs`.
+## Found a mistake?
 
-## Changelog
+Use "Report a problem" or "Suggest an improvement" at the end of any note: they open an issue with the note already filled in. You can also [open one here](https://github.com/user-cube/notes/issues/new/choose).
 
-A página `/changelog/` é gerada a partir do histórico git: cada commit que cria ou altera notas aparece
-lá no build seguinte. No deploy é preciso o histórico completo (`fetch-depth: 0`).
+## Run it locally
 
-## Verificar links
+You need Node.js 22.23.4 or later.
 
-    npm run build
-    npm run check
+```bash
+npm install
+npm run dev
+```
 
-## Publicar
+Open http://localhost:4321. Changes to the notes show up when you save. Search only works on the built site:
 
-Cada push para `main` publica o site em https://notes.ruicoelho.dev (`.github/workflows/deploy.yml`).
+```bash
+npm run build
+npm run preview
+```
 
-Configurar uma vez:
+After a build, `npm run check` looks for broken links and images.
 
-1. Cria o repositório público `user-cube/notes` no GitHub, vazio.
-2. Em Settings → Pages, escolhe **GitHub Actions** em Source e escreve `notes.ruicoelho.dev` em Custom domain.
-3. No DNS de `ruicoelho.dev`, cria um registo CNAME: `notes` → `user-cube.github.io`.
-4. Faz `git push -u origin main`.
-5. Quando o certificado estiver pronto, ativa **Enforce HTTPS** em Settings → Pages.
+## Write a note
+
+Notes are Markdown files in `src/content/docs/`, which also opens as an [Obsidian](https://obsidian.md) vault.
+
+- One folder per book, one subfolder per chapter, one file per note
+- The `01 - ` prefix sets the order and is not shown on the site
+- Obsidian syntax works: `> [!tip]` callouts, `[[links]]` and `![[images]]`. So do `mermaid` diagrams
+- A `[[link]]` to a note that doesn't exist yet is marked as "not written yet", and becomes a link once you create it
+
+## Add a book
+
+Create a folder in `src/content/docs/` with an `index.md`, then restart `npm run dev`:
+
+```yaml
+---
+title: Certified Kubernetes Administrator Notes
+shortTitle: CKA
+description: Study notes for the CKA exam.
+shelf: Kubernetes
+order: 3
+logo: kubernetes
+cover: "#52407d"
+---
+```
+
+| Field | What it does |
+|---|---|
+| `title`, `description` | The book's page and its entry on the home page |
+| `shortTitle` | Title on the cover. Defaults to `title` |
+| `shelf`, `order` | Shelf on the home page, and position on it. The order of the shelves is set in `src/lib/notebooks.mjs` |
+| `cover` | Cover colour |
+| `logo` | Name of an SVG in `src/assets/logos`, drawn with `fill="currentColor"` |
+| `art` | Drawing used when there is no logo: `network`, `scaling`, `tree`, `graph` or `pages` |
+
+A book with no notes yet shows up as "Draft".
+
+## How it works
+
+Built with [Astro](https://astro.build) and [Starlight](https://starlight.astro.build).
+
+| What | Where |
+|---|---|
+| Home page and shelves | `src/components/Library.astro`, `src/lib/notebooks.mjs` |
+| Obsidian syntax | `src/lib/remark-obsidian.mjs` |
+| Themes, each in light and dark | `src/lib/palettes.mjs`, `src/styles/palettes.css`, `src/styles/custom.css` |
+| Book opening animation | `src/styles/open-book.css` |
+| Changelog, generated from the git history | `src/lib/changelog.mjs` |

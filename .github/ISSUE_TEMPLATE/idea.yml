@@ -1,0 +1,21 @@
+# The site fills in "note" and the title through the link: keep the file name and the ids in step with src/lib/issues.mjs.
+name: Idea
+description: A new topic, a clearer explanation or an improvement to the site
+labels: [enhancement]
+body:
+  - type: input
+    id: note
+    attributes:
+      label: Note
+      description: If it is about a note, its address in the site or its title
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you add or change?
+      description: Never include content from a real exam.
+    validations:
+      required: true
+  - type: textarea
+    id: need
+    attributes:
+      label: What would it help you do?

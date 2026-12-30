@@ -4,6 +4,8 @@ description: "Personal study notes on AWS networking concepts, services, and bes
 shortTitle: AWS Networking
 art: network
 logo: aws
+shelf: Cloud & Infrastructure
+cover: "#1d4f7e"
 icon: server
 ---
 

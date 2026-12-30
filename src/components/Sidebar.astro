@@ -2,7 +2,7 @@
 import Default from '@astrojs/starlight/components/Sidebar.astro';
 import { Icon } from '@astrojs/starlight/components';
 import CoverLogo from './CoverLogo.astro';
-import { notebooks } from '../lib/notebooks.mjs';
+import { countLabel, notebooks } from '../lib/notebooks.mjs';
 
 const notebook = notebooks.find((n) => n.id === Astro.locals.starlightRoute.id.split('/')[0]);
 ---
@@ -14,7 +14,7 @@ const notebook = notebooks.find((n) => n.id === Astro.locals.starlightRoute.id.s
       <span class="cover">{notebook.logo && <CoverLogo name={notebook.logo} />}</span>
       <span>
         <strong>{notebook.shortTitle}</strong>
-        {notebook.count} notes
+        {countLabel(notebook.count)}
       </span>
     </a>
   )

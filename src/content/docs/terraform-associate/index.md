@@ -3,6 +3,8 @@ title: Terraform Associate 004 Notes
 description: "Study notes for the HashiCorp Certified: Terraform Associate (004) exam."
 art: graph
 logo: terraform
+shelf: Cloud & Infrastructure
+cover: "#6d3356"
 icon: seti:terraform
 ---
 
