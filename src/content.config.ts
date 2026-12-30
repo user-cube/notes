@@ -6,7 +6,7 @@ import { docsLoader } from '@astrojs/starlight/loaders';
 import { docsSchema } from '@astrojs/starlight/schema';
 import { toSlug } from './lib/notebooks.mjs';
 
-/** Tira do nome do ficheiro ("03 - Routing.md") a ordem na barra lateral e o título, se faltar. */
+/** Takes the sidebar order from the file name ("03 - Routing.md"), and the title if it is missing. */
 function notesLoader(): Loader {
   const docs = docsLoader({ generateId: ({ entry }) => toSlug(entry) });
   return {

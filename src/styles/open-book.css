@@ -1,8 +1,8 @@
 /*
- * Abrir um livro: a capa roda na lombada e a página verdadeira cresce de dentro dela.
- * É uma View Transition entre páginas. Os browsers sem suporte navegam normalmente.
- * As medidas --book-* vêm da capa clicada (Library.astro) e são postas na página nova por astro.config.mjs.
- * A regra @view-transition também está lá: tem de vir no HTML, senão às vezes chega tarde e não anima.
+ * Opening a book: the cover turns on its spine and the real page grows out of it.
+ * This is a cross-document View Transition. Browsers without support just navigate.
+ * The --book-* values come from the clicked cover (Library.astro) and are set on the new page by astro.config.mjs.
+ * The @view-transition rule is there too: it has to be in the HTML, or it sometimes arrives late and nothing animates.
  */
 
 :root {
@@ -35,7 +35,7 @@
     transform: translate(var(--book-x), var(--book-y)) perspective(1200px) rotateY(-90deg);
   }
 }
-/* A página espera, do tamanho da capa, até o livro estar quase aberto. */
+/* The page waits, at cover size, until the book is almost open. */
 @keyframes open-page {
   0%,
   52% {

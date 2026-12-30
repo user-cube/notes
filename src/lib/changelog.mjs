@@ -9,10 +9,10 @@ const git = (...args) => execFileSync('git', args, { cwd: docsDir, encoding: 'ut
 function readLog() {
   try {
     if (git('rev-parse', '--is-shallow-repository').trim() === 'true')
-      console.warn('[changelog] histórico git incompleto: usa fetch-depth: 0 no deploy, senão as datas ficam erradas');
+      console.warn('[changelog] incomplete git history: use fetch-depth: 0 in the deploy, or the dates will be wrong');
     return git('-c', 'core.quotepath=false', 'log', '--no-merges', '-M', '--relative', '--name-status', '--format=@%as', '--', '.');
   } catch {
-    console.warn('[changelog] sem histórico git: a página fica vazia');
+    console.warn('[changelog] no git history: the page will be empty');
     return '';
   }
 }
@@ -31,11 +31,11 @@ function describe(file) {
   };
 }
 
-/** Notas novas e atualizadas, por dia e por notebook, do mais recente para o mais antigo. */
+/** New and updated notes, by day and notebook, newest first. */
 export function changelog() {
-  const renamed = new Map(); // nome antigo -> nome atual
-  const added = new Map(); // nota -> dia em que apareceu
-  const touched = new Map(); // dia -> notas alteradas
+  const renamed = new Map(); // old name -> current name
+  const added = new Map(); // note -> day it was added
+  const touched = new Map(); // day -> changed notes
   let day = '';
   for (const line of readLog().split('\n')) {
     if (line.startsWith('@')) day = line.slice(1);
@@ -45,7 +45,7 @@ export function changelog() {
     if (status[0] === 'R') renamed.set(from, file);
     if (!isNote(file)) continue;
     if (status === 'A') added.set(file, day);
-    // Mudar só o nome do ficheiro não conta como atualização.
+    // Only renaming a file does not count as an update.
     else if (status !== 'R100') touched.set(day, (touched.get(day) ?? new Set()).add(file));
   }
 

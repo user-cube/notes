@@ -10,14 +10,14 @@ const asides = {
   danger: 'danger', bug: 'danger', failure: 'danger',
 };
 
-/** Converte a sintaxe do Obsidian: callouts, [[links]], ![[imagens]] e Mermaid. */
+/** Converts Obsidian syntax: callouts, [[links]], ![[images]] and Mermaid. */
 export function remarkObsidian() {
   return (tree, file) => {
     const current = path.relative(docsDir, file.path ?? '');
     if (current.startsWith('..')) return;
     const notebook = path.join(docsDir, current.split(path.sep)[0]);
 
-    // O site já mostra o título; um "# Título" no início da nota ficaria repetido.
+    // The site already shows the title; a "# Title" at the top of the note would repeat it.
     const start = tree.children.findIndex((n) => n.type !== 'yaml');
     if (tree.children[start]?.type === 'heading' && tree.children[start].depth === 1) tree.children.splice(start, 1);
 
@@ -44,7 +44,7 @@ function toAside(node) {
   const type = match[1].toLowerCase();
   first.value = first.value.slice(match[0].length);
 
-  // O título é o resto da primeira linha; o que vem depois é o corpo.
+  // The title is the rest of the first line; what follows is the body.
   const title = [];
   const body = [];
   let inTitle = true;
@@ -87,8 +87,8 @@ function replaceWikilinks(value, notebook, file) {
     }
     const found = find(target.trim(), notebook) ?? find(target.trim(), docsDir);
     if (!found) {
-      console.warn(`[notes] link sem destino: ${m[0]} em ${path.relative(docsDir, file.path)}`);
-      // Quando a nota existir, isto passa a link sem mexer no texto.
+      console.warn(`[notes] link with no target: ${m[0]} in ${path.relative(docsDir, file.path)}`);
+      // Once the note exists this becomes a link, with no change to the text.
       nodes.push({ type: 'text', value: text }, { type: 'html', value: ' <span class="unwritten">not written yet</span>' });
     } else if (embed && !found.endsWith('.md')) {
       const url = path.relative(path.dirname(file.path), found);
@@ -102,7 +102,7 @@ function replaceWikilinks(value, notebook, file) {
   return nodes;
 }
 
-/** Procura uma nota, uma imagem ou uma pasta (neste caso devolve a primeira nota). */
+/** Finds a note, an image or a folder (for a folder, returns its first note). */
 function find(target, root) {
   const files = fs.readdirSync(root, { recursive: true }).sort();
   const matches = (f, name) => f === name || f.endsWith(`/${name}`);

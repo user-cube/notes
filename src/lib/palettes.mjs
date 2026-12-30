@@ -1,4 +1,4 @@
-/** Temas do menu. As cores de cada um estão em src/styles/palettes.css. */
+/** Themes in the menu. Their colours are in src/styles/palettes.css. */
 export const palettes = [
   { id: 'library', label: 'Library' },
   { id: 'sepia', label: 'Sepia' },

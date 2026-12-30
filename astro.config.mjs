@@ -12,7 +12,7 @@ export default defineConfig({
   integrations: [
     starlight({
       title: "Rui's notes",
-      lastUpdated: true, // data do último commit de cada nota
+      lastUpdated: true, // date of each note's last commit
       favicon: '/favicon.svg',
       logo: { src: './src/assets/logo.svg', alt: '' },
       customCss: [
@@ -38,23 +38,23 @@ export default defineConfig({
           },
         },
       },
-      // Aplica o tema guardado antes de a página aparecer, para não piscar.
+      // Applies the saved theme before the page shows, so it does not flash.
       head: [
         {
           tag: 'script',
           content: `try{const p=localStorage.getItem('palette');if(${JSON.stringify(palettes.map((p) => p.id))}.includes(p))document.documentElement.dataset.palette=p}catch{}`,
         },
-        // Animação de abrir o livro (src/styles/open-book.css). Tem de vir no HTML para chegar a tempo.
+        // Book opening animation (src/styles/open-book.css). It has to be in the HTML to arrive in time.
         {
           tag: 'style',
           content: '@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }',
         },
-        // Página aberta a partir de uma capa: passa as medidas da capa à animação. As outras não animam.
+        // Page opened from a cover: hands the cover's size and position to the animation. Other pages do not animate.
         {
           tag: 'script',
           content: `addEventListener('pagereveal',(e)=>{if(!e.viewTransition)return;let b;try{b=JSON.parse(sessionStorage.getItem('open-book'));sessionStorage.removeItem('open-book')}catch{}if(!b||b.path!==location.pathname)return e.viewTransition.skipTransition();const s=Math.max(b.w/innerWidth,b.h/innerHeight),r=document.documentElement.style,v={x:b.x+'px',y:b.y+'px',w:b.w+'px',h:b.h+'px',scale:s,'clip-x':100-b.w/s/innerWidth*100+'%','clip-y':100-b.h/s/innerHeight*100+'%'};for(const k in v)r.setProperty('--book-'+k,v[k])})`,
         },
-        // Estatísticas (Umami). `data-domains` ignora visitas em localhost.
+        // Analytics (Umami). `data-domains` ignores visits on localhost.
         {
           tag: 'script',
           attrs: {
@@ -72,7 +72,7 @@ export default defineConfig({
         PageTitle: './src/components/PageTitle.astro',
         ThemeSelect: './src/components/ThemeSelect.astro',
       },
-      // Ativar quando o repo existir no GitHub:
+      // Turn on to show an "Edit page" link on every note:
       // editLink: { baseUrl: 'https://github.com/user-cube/notes/edit/main/' },
       plugins: [
         starlightSidebarTopics(

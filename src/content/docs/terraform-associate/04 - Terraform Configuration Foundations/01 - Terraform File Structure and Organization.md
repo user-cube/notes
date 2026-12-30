@@ -7,24 +7,24 @@ tags:
   - organization
 ---
 
-À medida que a infraestrutura cresce, manter todos os recursos, variáveis e outputs num único ficheiro torna-se difícil de ler e manter. A prática comum é dividir o código Terraform em múltiplos ficheiros mais pequenos, agrupados por responsabilidade.
+As infrastructure grows, keeping every resource, variable and output in a single file becomes hard to read and maintain. The common practice is to split the Terraform code into several smaller files, grouped by responsibility.
 
-> [!note] O Terraform não impõe nenhuma estrutura de ficheiros
-> Os ficheiros `.tf` dentro do mesmo directório são processados em conjunto como se fossem um único ficheiro. Podes referenciar recursos entre ficheiros sem qualquer configuração adicional — o Terraform resolve as dependências automaticamente.
+> [!note] Terraform does not enforce a file structure
+> The `.tf` files in the same directory are processed together, as if they were a single file. You can reference resources across files with no extra configuration: Terraform resolves the dependencies automatically.
 
 ---
 
-## Ficheiros Comuns
+## Common Files
 
-| Ficheiro | Conteúdo |
+| File | Contents |
 |---|---|
-| `main.tf` | Recursos primários da infraestrutura |
-| `variables.tf` | Declaração de todas as variáveis de input |
-| `outputs.tf` | Outputs para o terminal ou como inputs para outros módulos |
-| `providers.tf` | Declaração e configuração dos providers |
-| `terraform.tfvars` | Valores atribuídos às variáveis (geralmente no `.gitignore`) |
+| `main.tf` | The main infrastructure resources |
+| `variables.tf` | Declarations of all input variables |
+| `outputs.tf` | Outputs shown in the terminal or used as inputs for other modules |
+| `providers.tf` | Declaration and configuration of the providers |
+| `terraform.tfvars` | Values assigned to the variables (usually in `.gitignore`) |
 
-### Estrutura típica de um projecto
+### Typical project structure
 
 ```
 .
@@ -39,52 +39,52 @@ tags:
 
 ---
 
-## Ficheiros Gerados Automaticamente
+## Automatically Generated Files
 
 ### `terraform.tfstate`
 
-Ficheiro de state gerado pelo Terraform para registar o estado actual da infraestrutura gerida. Não é editado manualmente.
+The state file Terraform generates to record the current state of the infrastructure it manages. Do not edit it by hand.
 
 > [!note]
-> Este ficheiro não existe localmente quando se usa **remote state** (e.g. S3, Terraform Cloud) — o state é guardado e gerido remotamente.
+> This file does not exist locally when you use **remote state** (e.g. S3, HCP Terraform). The state is stored and managed remotely.
 
 ### `terraform.tfstate.backup`
 
-Cópia de segurança do state anterior, criada automaticamente antes de cada `terraform apply`. Permite recuperar o estado caso algo corra mal durante a aplicação.
+A backup of the previous state, created automatically when Terraform updates the state. It lets you recover if something goes wrong during an apply.
 
 ### `.terraform.lock.hcl`
 
-Regista as versões exactas dos providers instalados, garantindo que toda a equipa usa as mesmas versões.
+Records the exact versions of the installed providers, so the whole team uses the same ones.
 
-> [!important] Deve ser incluído no controlo de versões
-> Ao contrário do `terraform.tfstate`, o `.terraform.lock.hcl` **deve ser commitado** no repositório para garantir consistência entre ambientes e membros da equipa.
+> [!important] Keep it in version control
+> Unlike `terraform.tfstate`, `.terraform.lock.hcl` **should be committed** to the repository, to keep environments and team members consistent.
 
 ### `.terraform/`
 
-Directório criado pelo `terraform init`. Contém os binários dos providers descarregados e os módulos em cache. Deve ser ignorado pelo `.gitignore`.
+Directory created by `terraform init`. It contains the downloaded provider binaries and cached modules. Add it to `.gitignore`.
 
 ---
 
-## `.gitignore` Recomendado
+## Recommended `.gitignore`
 
 ```gitignore
 # State files
 terraform.tfstate
 terraform.tfstate.backup
 
-# Variable values (podem conter dados sensíveis)
+# Variable values (may contain sensitive data)
 *.tfvars
 *.tfvars.json
 
-# Provider plugins e cache
+# Provider plugins and cache
 .terraform/
 
-# Ficheiros de override (uso local)
+# Override files (local use)
 override.tf
 override.tf.json
 *_override.tf
 *_override.tf.json
 ```
 
-> [!warning] `terraform.tfvars` e segredos
-> O ficheiro `terraform.tfvars` pode conter valores sensíveis como passwords ou tokens. Garante que está no `.gitignore` antes de fazer o primeiro commit.
+> [!warning] `terraform.tfvars` and secrets
+> The `terraform.tfvars` file can contain sensitive values, such as passwords or tokens. Make sure it is in `.gitignore` before your first commit.

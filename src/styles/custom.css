@@ -1,4 +1,4 @@
-/* Letra dos sites Quartz originais. --book é a cor da capa do notebook aberto. */
+/* Typeface from the original Quartz sites. --book is the open notebook's cover colour. */
 :root {
   --book: #1d4f7e;
   --shelf: #60472f;
@@ -14,7 +14,7 @@
   --sl-line-height: 1.65;
   --sl-content-width: 44rem;
 
-  /* Escuro: tinta azulada */
+  /* Dark: bluish ink */
   --sl-color-white: #f0f4f6;
   --sl-color-gray-1: #e0e5e9;
   --sl-color-gray-2: #cbd2d7;
@@ -25,7 +25,7 @@
   --sl-color-black: #11181d;
   --sl-color-accent-low: oklch(from var(--book) 0.27 0.05 h);
   --sl-color-accent: var(--book);
-  /* O mesmo tom da capa, mais claro, para os links se lerem sem perder a cor. */
+  /* The cover hue, lighter, so links are readable and keep their colour. */
   --sl-color-accent-high: oklch(from var(--book) 0.8 0.095 h);
   --sl-color-bg-nav: var(--sl-color-black);
   --sl-color-bg-sidebar: var(--sl-color-black);
@@ -38,7 +38,7 @@
   --aside-danger: #f09a82;
 }
 :root[data-theme='light'] {
-  /* Claro: papel */
+  /* Light: paper */
   --shelf: #9e7853;
   --sl-color-white: #0f1a20;
   --sl-color-gray-1: #1d282f;
@@ -79,7 +79,7 @@ h4,
   padding-top: 0;
 }
 
-/* Texto das notas */
+/* Note text */
 .sl-markdown-content :is(h2, h3, h4):not(:where(.not-content *)) {
   font-weight: 700;
 }
@@ -92,7 +92,7 @@ h4,
   font-size: 0.92em;
   letter-spacing: -0.03em;
 }
-/* As notas usam "---" antes de cada secção; o espaço do título já as separa. */
+/* Notes put "---" before each section; the heading space already separates them. */
 .sl-markdown-content hr:not(:where(.not-content *)):has(+ :is(h2, .sl-heading-wrapper)),
 .sl-markdown-content hr:last-child {
   display: none;
@@ -101,7 +101,7 @@ h4,
   font-size: 1.0625rem;
 }
 
-/* Caixas de destaque: um tom leve em vez de um bloco de cor */
+/* Callouts: a light tint instead of a block of colour */
 .starlight-aside {
   border-inline-start: 0;
   border-radius: 0.375rem;
@@ -125,14 +125,14 @@ pre.mermaid {
   overflow-x: auto;
 }
 
-/* Nota ativa: a cor da capa, nos dois modos */
+/* Current note: the cover colour, in both modes */
 .sidebar-content a[aria-current='page'],
 .sidebar-content a[aria-current='page']:is(:hover, :focus) {
   background-color: var(--book);
   color: #fff;
 }
 
-/* Links para notas que ainda não existem */
+/* Links to notes that do not exist yet */
 .unwritten {
   font-size: var(--sl-text-xs);
   color: var(--sl-color-gray-3);

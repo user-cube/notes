@@ -8,7 +8,7 @@ import { Icon } from '@astrojs/starlight/components';
 </a>
 
 <script>
-  // Guardado pelo Footer em cada nota; nunca sai deste browser.
+  // Saved by Footer on every note; it never leaves this browser.
   const link = document.querySelector<HTMLAnchorElement>('#continue-reading');
   try {
     const last = JSON.parse(localStorage.getItem('last-note') ?? 'null');

@@ -4,7 +4,7 @@ import { countLabel, notebooks, shelves } from '../lib/notebooks.mjs';
 import CoverArt from './CoverArt.astro';
 import CoverLogo from './CoverLogo.astro';
 
-// Com poucos livros as capas são grandes; vão encolhendo até caberem 6 por linha.
+// With few books the covers are large; they shrink until 6 fit in a row.
 const cols = Math.min(Math.max(notebooks.length, 4), 6);
 ---
 
@@ -67,7 +67,7 @@ const cols = Math.min(Math.max(notebooks.length, 4), 6);
 </section>
 
 <script>
-  // Abrir o livro: ver src/styles/open-book.css.
+  // Opening a book: see src/styles/open-book.css.
   let opened: HTMLAnchorElement | null = null;
 
   document.querySelector('.shelves')?.addEventListener('click', (event) => {
@@ -81,11 +81,11 @@ const cols = Math.min(Math.max(notebooks.length, 4), 6);
       sessionStorage.setItem('open-book', JSON.stringify({ path: opened.pathname, x, y, w, h }));
       opened.style.viewTransitionName = 'book';
     } catch {
-      // Sem sessionStorage a página abre sem animação.
+      // Without sessionStorage the page opens with no animation.
     }
   });
 
-  // Ao voltar atrás, a capa volta ao normal.
+  // Going back returns the cover to normal.
   addEventListener('pageshow', () => {
     if (opened) opened.style.viewTransitionName = '';
     opened = null;
@@ -98,7 +98,7 @@ const cols = Math.min(Math.max(notebooks.length, 4), 6);
     margin: 0;
     padding: 0;
   }
-  /* Todas as prateleiras partilham as mesmas colunas: as pequenas ficam lado a lado. */
+  /* All shelves share the same columns, so small ones sit side by side. */
   .shelves {
     --cols: var(--max-cols);
     display: grid;
@@ -134,7 +134,7 @@ const cols = Math.min(Math.max(notebooks.length, 4), 6);
     position: relative;
     padding-inline: 0.875rem;
   }
-  /* A prateleira continua até ao fim da linha, mesmo sem mais livros. */
+  /* The shelf runs to the end of the row, even with no more books. */
   .shelf li::after {
     content: '';
     position: absolute;
@@ -160,7 +160,7 @@ const cols = Math.min(Math.max(notebooks.length, 4), 6);
     text-decoration: none;
     transition: transform 0.2s ease-out;
   }
-  /* O corte das folhas, do lado direito. */
+  /* The page edges, on the right. */
   .book::after {
     content: '';
     position: absolute;

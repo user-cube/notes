@@ -1,4 +1,4 @@
-/* Temas alternativos. O tema Library é o que está em custom.css. */
+/* Alternative themes. The Library theme is the one in custom.css. */
 
 :root[data-palette='sepia'][data-theme='dark'] {
   --sl-color-white: #f6eee2;
@@ -112,7 +112,7 @@
   --sl-color-text-accent: oklch(from var(--book) 0.35 c h);
 }
 
-/* Em alto contraste, as caixas de destaque ganham contorno. */
+/* In high contrast, callouts get an outline. */
 :root[data-palette='contrast'] .starlight-aside {
   border: 1px solid var(--tone);
 }
