@@ -30,7 +30,10 @@ To test what you know after studying, use [Sea Trials](https://seatrials.ruicoel
 
 ## Found a mistake?
 
-Use "Report a problem" or "Suggest an improvement" at the end of any note: they open an issue with the note already filled in. You can also [open one here](https://github.com/user-cube/notes/issues/new/choose).
+Use the links at the end of any note:
+
+- **Edit page** opens the file on GitHub, where you can correct it and create a pull request
+- **Report a problem** and **Suggest an improvement** open an issue with the note already filled in. You can also [open an issue here](https://github.com/user-cube/notes/issues/new/choose)
 
 ## Run it locally
 

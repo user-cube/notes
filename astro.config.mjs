@@ -75,8 +75,8 @@ export default defineConfig({
         PageTitle: './src/components/PageTitle.astro',
         ThemeSelect: './src/components/ThemeSelect.astro',
       },
-      // Turn on to show an "Edit page" link on every note:
-      // editLink: { baseUrl: 'https://github.com/user-cube/notes/edit/main/' },
+      // "Edit page" link on every note. Pages that are not notes turn it off with `editUrl: false`.
+      editLink: { baseUrl: 'https://github.com/user-cube/notes/edit/main/' },
       plugins: [
         starlightSidebarTopics(
           notebooks.map(({ id, dir, label, icon }) => ({
