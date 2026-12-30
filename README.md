@@ -18,11 +18,15 @@ They are personal study notes, not affiliated with or endorsed by AWS, HashiCorp
 
 | Shelf | Book | Status |
 |---|---|---|
-| Kubernetes | [KCNA](src/content/docs/kcna/index.md) | Draft |
+| Kubernetes | [KCNA](src/content/docs/kcna/index.md) | Available |
 | Kubernetes | [Kubernetes Autoscaling](src/content/docs/kubernetes-autoscaling/index.md) | Available |
 | Cloud & Infrastructure | [AWS Networking](src/content/docs/aws-networking/index.md) | Available |
 | Cloud & Infrastructure | [Linux](src/content/docs/linux/index.md) | Available |
 | Cloud & Infrastructure | [Terraform Associate 004](src/content/docs/terraform-associate/index.md) | Available |
+
+## Practice for the exam
+
+To test what you know after studying, use [Sea Trials](https://seatrials.ruicoelho.dev), my free site with practice exams for the KCNA and other CNCF certifications.
 
 ## Found a mistake?
 
@@ -37,7 +41,7 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:4321. Changes to the notes show up when you save. Search only works on the built site:
+Open http://localhost:4321. The port is always the same: if it is in use, the server does not start. Changes to the notes show up when you save. Search only works on the built site:
 
 ```bash
 npm run build
