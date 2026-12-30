@@ -35,3 +35,15 @@ lá no build seguinte. No deploy é preciso o histórico completo (`fetch-depth:
 
     npm run build
     npm run check
+
+## Publicar
+
+Cada push para `main` publica o site em https://notes.ruicoelho.dev (`.github/workflows/deploy.yml`).
+
+Configurar uma vez:
+
+1. Cria o repositório público `user-cube/notes` no GitHub, vazio.
+2. Em Settings → Pages, escolhe **GitHub Actions** em Source e escreve `notes.ruicoelho.dev` em Custom domain.
+3. No DNS de `ruicoelho.dev`, cria um registo CNAME: `notes` → `user-cube.github.io`.
+4. Faz `git push -u origin main`.
+5. Quando o certificado estiver pronto, ativa **Enforce HTTPS** em Settings → Pages.
