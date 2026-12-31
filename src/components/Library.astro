@@ -1,6 +1,6 @@
 ---
 import { Icon } from '@astrojs/starlight/components';
-import { countLabel, notebooks, shelves } from '../lib/notebooks.mjs';
+import { bookLabel, countLabel, notebooks, shelves } from '../lib/notebooks.mjs';
 import CoverArt from './CoverArt.astro';
 import CoverLogo from './CoverLogo.astro';
 
@@ -21,7 +21,7 @@ const cols = Math.min(Math.max(notebooks.length, 4), 6);
                 <span class="art">
                   {book.logo ? <CoverLogo name={book.logo} /> : <CoverArt name={book.art} />}
                 </span>
-                <span class="count">{countLabel(book.count)}</span>
+                <span class="count">{bookLabel(book)}</span>
               </a>
             </li>
           ))}

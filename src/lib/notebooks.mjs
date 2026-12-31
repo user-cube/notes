@@ -5,6 +5,9 @@ import { parse } from 'yaml';
 /** A book with no notes yet shows as a draft. */
 export const countLabel = (n) => (n === 0 ? 'Draft' : n === 1 ? '1 note' : `${n} notes`);
 
+/** What the cover shows. `wip` books have notes, but not final ones. */
+export const bookLabel = ({ count, wip }) => (wip && count ? `Draft · ${countLabel(count)}` : countLabel(count));
+
 export const docsDir = path.resolve('src/content/docs');
 
 /** "01 - The Shell" -> "The Shell". The number only sorts the files. */
@@ -70,6 +73,7 @@ export const notebooks = fs
       logo: meta.logo,
       shelf: meta.shelf ?? 'Other',
       order: meta.order ?? 99,
+      wip: meta.wip ?? false,
       count: listNotes(path.join(docsDir, name)).length,
       chapters: listChapters(name),
     };

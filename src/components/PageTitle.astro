@@ -15,6 +15,13 @@ const folders = (entry.filePath ?? '').split('/').slice(4, -1).map(stripOrder);
   )
 }
 <h1 id="_top">{entry.data.title}</h1>
+{
+  notebook?.wip && folders.length > 0 && (
+    <p class="wip">
+      <strong>Draft</strong> Work in progress. These are not final notes and may change.
+    </p>
+  )
+}
 
 <style>
   .where {
@@ -27,6 +34,18 @@ const folders = (entry.filePath ?? '').split('/').slice(4, -1).map(stripOrder);
   }
   .where a:hover {
     text-decoration: underline;
+  }
+  .wip {
+    margin: 1rem 0 0;
+    font-size: var(--sl-text-sm);
+    color: var(--sl-color-gray-2);
+  }
+  .wip strong {
+    margin-inline-end: 0.375rem;
+    padding: 0.125rem 0.5rem;
+    border: 1px solid var(--sl-color-orange);
+    border-radius: 0.25rem;
+    color: var(--sl-color-white);
   }
   h1 {
     margin: 0;
