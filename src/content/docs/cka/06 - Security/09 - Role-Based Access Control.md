@@ -64,6 +64,8 @@ roleRef:
 > ```
 >
 > Add `-n <namespace>` to both if it is not the current one.
+>
+> This Role only has the rule for **Pods**. For the two rules of the example, use the file. Adding `configmaps` to `--resource` is not the same: it would give all those verbs on ConfigMaps, and not only `create`.
 
 ## See Them
 

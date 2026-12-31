@@ -53,6 +53,14 @@ spec:
 | `expirationSeconds` | How long we **ask** the certificate to last. The minimum is 600. The result can be shorter: the maximum is set in `--cluster-signing-duration`, in the controller manager |
 | `usages` | What the certificate can be used for |
 
+Save it as `jane-csr.yaml`, with the base64 text in `request`, and create the object:
+
+```bash
+kubectl apply -f jane-csr.yaml
+```
+
+Until then, the request is only a file on our machine, and there is nothing to approve.
+
 ## 3. The Administrator Approves
 
 ```bash
