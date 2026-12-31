@@ -16,7 +16,10 @@ function notesLoader(): Loader {
         ...context,
         parseData: (props) => {
           const name = path.basename(props.filePath ?? '').replace(/\.mdx?$/, '');
-          const order = name === 'index' ? 0 : Number(name.match(/^(\d+)\s*-/)?.[1] ?? NaN);
+          const number = (text: string) => Number(text.match(/^(\d+)\s*-/)?.[1] ?? NaN);
+          // Chapters sort by their own number, even if their first note is not "01". With no number, they go last.
+          const chapter = number(path.basename(path.dirname(props.filePath ?? '')));
+          const order = name === 'index' ? 0 : (Number.isNaN(chapter) ? 999 : chapter) * 1000 + number(name);
           const data: any = { title: name, ...props.data };
           if (!Number.isNaN(order)) data.sidebar = { order, ...data.sidebar };
           return context.parseData({ ...props, data });
@@ -29,7 +32,7 @@ export const collections = {
   docs: defineCollection({
     loader: notesLoader(),
     schema: docsSchema({
-      extend: z.object({ tags: z.array(z.string()).optional(), icon: z.string().optional(), cover: z.string().optional(), shortTitle: z.string().optional(), art: z.string().optional(), logo: z.string().optional(), shelf: z.string().optional(), order: z.number().optional() }),
+      extend: z.object({ tags: z.array(z.string()).optional(), icon: z.string().optional(), cover: z.string().optional(), shortTitle: z.string().optional(), art: z.string().optional(), logo: z.string().optional(), shelf: z.string().optional(), order: z.number().optional(), wip: z.boolean().optional() }),
     }),
   }),
 };

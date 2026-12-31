@@ -3,3 +3,6 @@ dist
 .astro
 .DS_Store
 .obsidian/workspace*.json
+# Handwritten notes and their extracted text stay on this machine
+*.[pP][dD][fF]
+.ocr

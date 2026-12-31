@@ -19,6 +19,7 @@ They are personal study notes, not affiliated with or endorsed by AWS, HashiCorp
 | Shelf | Book | Status |
 |---|---|---|
 | Kubernetes | [KCNA](src/content/docs/kcna/index.md) | Available |
+| Kubernetes | [CKA](src/content/docs/cka/index.md) | Draft, work in progress |
 | Kubernetes | [Kubernetes Autoscaling](src/content/docs/kubernetes-autoscaling/index.md) | Available |
 | Cloud & Infrastructure | [AWS Networking](src/content/docs/aws-networking/index.md) | Available |
 | Cloud & Infrastructure | [Linux](src/content/docs/linux/index.md) | Available |
@@ -62,6 +63,21 @@ Notes are Markdown files in `src/content/docs/`, which also opens as an [Obsidia
 - Obsidian syntax works: `> [!tip]` callouts, `[[links]]` and `![[images]]`. So do `mermaid` diagrams
 - A `[[link]]` to a note that doesn't exist yet is marked as "not written yet", and becomes a link once you create it
 
+## Convert handwritten notes
+
+On a Mac with the Xcode command line tools, this reads the text of a handwritten or scanned PDF:
+
+```bash
+npm run ocr -- my-notes.pdf
+npm run ocr -- my-notes.pdf --pages 81-120
+```
+
+- The text goes to `.ocr/my-notes/`, one file per page. Lines the OCR is not sure about end in `[?]`
+- Pages that were already converted are only replaced with `--force`
+- Add technical words from new topics to `scripts/ocr-words.txt`, to get better results
+
+The OCR runs on the Mac and does not send anything. PDFs and `.ocr` are ignored by Git. If you give the extracted text to an AI, that text leaves your machine.
+
 ## Versions
 
 Each merge to `main` publishes the site. If the changes need it, it also creates a [release](https://github.com/user-cube/notes/releases) with a new version, based on the commit messages:
@@ -81,13 +97,13 @@ Create a folder in `src/content/docs/` with an `index.md`, then restart `npm run
 
 ```yaml
 ---
-title: Certified Kubernetes Administrator Notes
-shortTitle: CKA
-description: Study notes for the CKA exam.
+title: Certified Kubernetes Application Developer Notes
+shortTitle: CKAD
+description: Study notes for the CKAD exam.
 shelf: Kubernetes
 order: 3
 logo: kubernetes
-cover: "#52407d"
+cover: "#4b5d28"
 ---
 ```
 
@@ -96,6 +112,7 @@ cover: "#52407d"
 | `title`, `description` | The book's page and its entry on the home page |
 | `shortTitle` | Title on the cover. Defaults to `title` |
 | `shelf`, `order` | Shelf on the home page, and position on it. The order of the shelves is set in `src/lib/notebooks.mjs` |
+| `wip` | `true` marks the book as a draft on its cover and on every note. Remove it when the notes are final |
 | `cover` | Cover colour |
 | `logo` | Name of an SVG in `src/assets/logos`, drawn with `fill="currentColor"` |
 | `art` | Drawing used when there is no logo: `network`, `scaling`, `tree`, `graph` or `pages` |
