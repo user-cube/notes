@@ -58,7 +58,7 @@ By default, a container has no requests and no limits. This table assumes that n
 | No | No | One Pod can use everything and leave the others without CPU | One Pod can use everything and leave the others without memory |
 | No | Yes | Requests take the value of the limits | The same |
 | Yes | Yes | When CPU is short, it is shared according to the requests. A Pod cannot go over its limit, even if there is CPU to spare | The Pod can use memory up to the limit |
-| Yes | No | When CPU is short, it is shared according to the requests. Otherwise, a Pod can use what is free | The Pod can use what is free, but memory cannot be taken back: the only way is to kill a container or evict a Pod |
+| Yes | No | When CPU is short, it is shared according to the requests. Otherwise, a Pod can use what is free | The Pod can use what is free, but the memory of an application cannot be slowed down like CPU. If the node runs out and cannot free enough, for example from the file cache, containers are killed or Pods evicted |
 
 > [!tip] For CPU, requests without limits is often the best choice
 > CPU that is free can be used by any Pod, and nothing is wasted. When it is short, each Pod gets a part in proportion to its request. Set requests on all the Pods: the ones without them get very little when CPU is short.
@@ -92,7 +92,7 @@ spec:
 For memory, the fields are the same, with values such as `1Gi`.
 
 > [!note]
-> It only affects **new** Pods. Creating or changing a LimitRange does not change the ones that are running.
+> Creating or changing a LimitRange does not change the Pods that already exist. Its limits are checked when a Pod is created, and also when its resources are changed with a [[12 - In-place Resize of Pods|resize]].
 
 ## ResourceQuota: Total for the Namespace
 

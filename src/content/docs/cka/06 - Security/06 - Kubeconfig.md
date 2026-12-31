@@ -95,9 +95,9 @@ kubectl config set-context --current --namespace=finance
 
 ## Certificates
 
-Use **full paths**, so that the file works from any folder.
+Paths in the file are relative to the **folder of the kubeconfig**, not to the one where we run `kubectl`. A full path makes it clear which file is used.
 
-The content can also go in the file itself, in base64. The name of the field ends in `-data`:
+The content can also go in the file itself, in base64, which makes the kubeconfig easier to move to another machine. The name of the field ends in `-data`:
 
 | Path to a file | Content in base64 |
 |---|---|

@@ -50,7 +50,7 @@ spec:
 | Field | What it is |
 |---|---|
 | `signerName` | Who signs it. This one is for users of the API |
-| `expirationSeconds` | How long the certificate lasts. The minimum is 600 |
+| `expirationSeconds` | How long we **ask** the certificate to last. The minimum is 600. The result can be shorter: the maximum is set in `--cluster-signing-duration`, in the controller manager |
 | `usages` | What the certificate can be used for |
 
 ## 3. The Administrator Approves

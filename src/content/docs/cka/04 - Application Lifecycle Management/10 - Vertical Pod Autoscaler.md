@@ -7,7 +7,7 @@ tags:
   - autoscaling
 ---
 
-If a Pod uses more memory than its limit, it is killed. The Vertical Pod Autoscaler (VPA) helps by adjusting the requests and limits to what the Pod really uses.
+If a container uses more memory than its limit, it can be killed (`OOMKilled`). The kubelet normally restarts it in the same Pod, but the problem comes back. The Vertical Pod Autoscaler (VPA) helps by adjusting the requests and limits to what the Pod really uses.
 
 ## Components
 
@@ -52,7 +52,10 @@ spec:
 | `Off` | Only recommends, changes nothing |
 | `Initial` | Only sets the values when Pods are created |
 | `Recreate` | Also evicts running Pods, to create them again with the new values |
-| `InPlaceOrRecreate` | Tries to change the running Pods without restarting them. If it cannot, evicts them |
+| `InPlaceOrRecreate` | Tries to change the running Pods. If it cannot, evicts them |
+
+> [!note] In place does not always mean without a restart
+> The Pod is the same, but its containers can restart, depending on their `resizePolicy`. See [[12 - In-place Resize of Pods]].
 
 > [!note] `Auto`
 > Older material uses the `Auto` mode. It is deprecated, and does the same as `Recreate`.

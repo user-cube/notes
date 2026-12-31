@@ -56,7 +56,14 @@ The API server asks an external tool, such as **Open Policy Agent**, if the user
 They are set in an option of the API server. Without it, the default is `AlwaysAllow`. kubeadm uses `Node,RBAC`:
 
 ```text
+--authorization-mode=Node,RBAC
+```
+
+To add `Webhook`, the API server also needs a file that says how to reach the external service. Without it, **it does not start**:
+
+```text
 --authorization-mode=Node,RBAC,Webhook
+--authorization-webhook-config-file=/path/to/webhook-config.yaml
 ```
 
 With several modes, the request goes through them **in order**. Each one can:

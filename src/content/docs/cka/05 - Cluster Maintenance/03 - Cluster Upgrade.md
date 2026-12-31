@@ -20,6 +20,9 @@ The components do not all need the same version, but **none can be newer than th
 
 This is what makes it possible to upgrade without stopping everything.
 
+> [!warning] With several API servers
+> The table assumes that they all have the same version. During an upgrade they do not, and the other components have to be compatible with **all of them**. With API servers on 1.36 and 1.37, a kubelet cannot be on 1.37 yet. Upgrade all the API servers before the kubelets.
+
 > [!important] One minor version at a time
 > To go from 1.35 to 1.37, upgrade to 1.36 first.
 
@@ -31,8 +34,10 @@ This is what makes it possible to upgrade without stopping everything.
 | Strategy | Downtime |
 |---|---|
 | All at the same time | Yes |
-| One at a time, moving the Pods to the others | No |
-| Add new nodes with the new version, move the Pods, and remove the old ones | No. Common in the cloud |
+| One at a time, moving the Pods to the others | Can be avoided |
+| Add new nodes with the new version, move the Pods, and remove the old ones | Can be avoided. Common in the cloud |
+
+To avoid downtime, the applications need several replicas, space on the other nodes, and storage that can move with them.
 
 How to upgrade depends on how the cluster was created. These steps are for **kubeadm**, on Ubuntu or Debian.
 
@@ -82,7 +87,11 @@ sudo systemctl restart kubelet
 kubectl uncordon controlplane
 ```
 
-On the **other control plane nodes**, the steps are the same, with `sudo kubeadm upgrade node` instead of `upgrade apply`.
+### With Several Control Plane Nodes
+
+1. Do steps 1 to 3 on the first node
+2. On each of the others, upgrade kubeadm and run `sudo kubeadm upgrade node`, instead of `upgrade apply`
+3. When all the API servers have the new version, do step 4 on each node, one at a time
 
 ## Upgrade Each Worker Node
 

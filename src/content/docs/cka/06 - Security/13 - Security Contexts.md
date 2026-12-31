@@ -14,7 +14,9 @@ It can be set in two places:
 | Where | Applies to |
 |---|---|
 | **Pod** | All its containers |
-| **Container** | Only that one. If both are set, **the container wins** |
+| **Container** | Only that one |
+
+If the same field is set in both, **the container wins**. This is for each field: if the Pod sets `runAsUser` and `runAsGroup`, and the container only sets `runAsUser`, the group of the Pod still applies.
 
 ## In the Pod
 

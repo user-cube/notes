@@ -15,7 +15,7 @@ The components of the cluster use TLS certificates to encrypt the communication 
 
 ## Which Certificates Exist
 
-Every connection has a **server** and a **client**, and each side has its own certificate:
+In a TLS connection, the **server** always shows a certificate. The **client** only needs one when it uses it to prove who it is, which is what the components of the cluster normally do:
 
 | Component | Server certificate | Client certificate, to talk to |
 |---|:---:|---|
@@ -26,6 +26,8 @@ Every connection has a **server** and a **client**, and each side has its own ce
 | `kube-controller-manager` | – | The API server |
 | `kube-proxy` | – | The API server |
 | Administrators | – | The API server |
+
+Clients of the API can also use other methods, such as tokens. See [[02 - Authentication]].
 
 They are all signed by a **certificate authority** (CA). Everyone needs the public certificate of the CA to check the others. There can be more than one CA: kubeadm uses a separate one for etcd.
 
@@ -173,6 +175,17 @@ It is easier to keep them in a [[06 - Kubeconfig|kubeconfig]] file.
 | `--trusted-ca-file`, `--cert-file`, `--key-file` | Connections from clients |
 | `--peer-trusted-ca-file`, `--peer-cert-file`, `--peer-key-file` | Connections between etcd nodes, for high availability |
 
-**kubelet**, in its configuration file: `clientCAFile`, `tlsCertFile` and `tlsPrivateKeyFile`.
+**kubelet**, in its configuration file. The CA is not at the same level as the others:
+
+| Field | What it is for |
+|---|---|
+| `authentication.x509.clientCAFile` | CA that signs the certificates of its clients, such as the API server |
+| `tlsCertFile`, `tlsPrivateKeyFile` | Its server certificate |
+
+```yaml
+authentication:
+  x509:
+    clientCAFile: /etc/kubernetes/pki/ca.crt
+```
 
 To check these files, see [[04 - View Certificate Details]].

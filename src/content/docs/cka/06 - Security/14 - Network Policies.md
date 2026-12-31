@@ -19,9 +19,11 @@ A **NetworkPolicy** changes this. It belongs to a namespace, and is linked to Po
 
 When a policy selects a Pod, only the traffic it allows is accepted, in the directions it covers. Replies are always allowed: only the start of the connection counts.
 
+Policies **add up**. If several select the same Pod, the traffic allowed by any of them is accepted. A policy cannot block what another one allows.
+
 ## Example
 
-Among the Pods, only the API ones can reach the database, on port 3306:
+Among the Pods, only the API ones can reach the database, on port 3306, as long as no other policy allows more:
 
 ```mermaid
 flowchart LR

@@ -42,7 +42,7 @@ spec:
 
 ## Init Containers
 
-For steps that have to finish before the application starts, such as waiting for a database:
+For steps that have to finish before the application starts, such as preparing files or waiting for something. This example waits until the names `db` and `api` exist in the DNS of the cluster:
 
 ```yaml
 apiVersion: v1
@@ -63,6 +63,9 @@ spec:
       image: busybox
       command: ["sh", "-c", "until nslookup api; do sleep 2; done"]
 ```
+
+> [!warning] A name in the DNS does not mean that the service is ready
+> The name exists as soon as the Service is created, even with no Pods behind it. To wait for a database, test the connection, for example with `until nc -z db 3306; do sleep 2; done`, or use the command of the database for that, such as `pg_isready`.
 
 - They run in the order of the list
 - Each one has to end with success (exit code 0) before the next one starts

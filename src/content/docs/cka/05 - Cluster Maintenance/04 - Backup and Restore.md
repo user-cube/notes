@@ -14,9 +14,16 @@ tags:
 |---|---|
 | **The definition files** | Keep them in a Git repository |
 | **The resources in the cluster** | Export them from the API |
-| **etcd** | Take a snapshot. It has the state of the whole cluster |
+| **etcd** | Take a snapshot. It has the state of all the objects in the cluster |
+| **The files of the control plane node** | Copy `/etc/kubernetes`, which has the certificates, their private keys and the manifests |
+| **The encryption keys**, if Secrets are encrypted in etcd | Copy the encryption configuration and its keys, or keep access to the KMS |
 
 Backing up the data in persistent volumes is a separate matter.
+
+> [!warning] The snapshot is not enough if the node is lost
+> It does not include the local files. Without the encryption keys, the encrypted Secrets cannot be read, even after a restore.
+>
+> Keep these files in a protected place, **separate from the snapshot**: whoever has both can read everything. The restore below assumes that the files are still on the node.
 
 ## Export the Resources
 
@@ -120,6 +127,19 @@ Only change `hostPath`. The path inside the container stays the same, so `--data
 ```bash
 sudo mv /etc/kubernetes/stopped/etcd.yaml /etc/kubernetes/manifests/
 ```
+
+A container that is running may still have problems. Before going on, check that etcd answers, with the same certificates as in the backup:
+
+```bash
+sudo etcdctl \
+  --endpoints=https://127.0.0.1:2379 \
+  --cacert=<CA certificate> \
+  --cert=<certificate> \
+  --key=<private key> \
+  endpoint health
+```
+
+It has to say `is healthy`.
 
 **5. Start the rest**, and restart the kubelet so that it does not keep old data:
 

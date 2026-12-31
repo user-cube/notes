@@ -54,13 +54,13 @@ kubectl autoscale deployment myapp --cpu=50% --min=1 --max=10
 > [!note]
 > Older versions of `kubectl` use `--cpu-percent=50`.
 
-With a file:
+The HPA gets the name of the Deployment, `myapp`. With a file:
 
 ```yaml
 apiVersion: autoscaling/v2
 kind: HorizontalPodAutoscaler
 metadata:
-  name: myapp-hpa
+  name: myapp
 spec:
   scaleTargetRef:
     apiVersion: apps/v1
@@ -77,11 +77,21 @@ spec:
           averageUtilization: 50
 ```
 
+## Remove replicas from the Deployment
+
+The file above has `replicas: 3`. That is fine to create the Deployment, but with an HPA, each `kubectl apply` of that file goes back to 3 Pods, until the HPA corrects it.
+
+Do not just delete the line and apply: the number of Pods can drop to 1, the default, for a moment. If the Deployment was created with `kubectl apply`:
+
+1. Run `kubectl apply edit-last-applied deployment/myapp`, remove `replicas` and save. The number of Pods does not change
+2. Remove `replicas` from the file too
+3. From now on, use `kubectl apply` as usual
+
 ## Check It
 
 ```bash
 kubectl get hpa
-kubectl describe hpa myapp-hpa
+kubectl describe hpa myapp
 ```
 
 > [!tip] Exam tip: `<unknown>` in `TARGETS`

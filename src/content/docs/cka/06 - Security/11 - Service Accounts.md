@@ -87,7 +87,7 @@ kubectl create token dashboard-sa
 ```
 
 - It is shown in the terminal, and is not stored in a Secret
-- It lasts **1 hour** by default. To change it: `--duration 2h`
+- It lasts **1 hour** by default. To ask for another: `--duration 2h`. The server decides, and can give a different one
 - It is sent as a Bearer token: `--header "Authorization: Bearer <token>"`
 
 > [!note] Before version 1.24

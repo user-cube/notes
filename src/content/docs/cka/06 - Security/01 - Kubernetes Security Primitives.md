@@ -16,11 +16,11 @@ If someone gets into the nodes, they get into the cluster:
 
 ## The API Server
 
-It is the **first line of defence** of Kubernetes, because everything goes through it. We have to define two things:
+It is the **first line of defence** of Kubernetes, because all the access to the API goes through it. We have to define two things:
 
 | Question | How it is answered |
 |---|---|
-| **Who can access?** (authentication) | Certificates, tokens, external providers such as LDAP or OIDC, service accounts |
+| **Who can access?** (authentication) | Certificates, tokens, external providers through OIDC, service accounts |
 | **What can they do?** (authorization) | RBAC, ABAC, Node Authorization, Webhook |
 
 See [[02 - Authentication]] and [[08 - Authorization]].
