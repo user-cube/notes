@@ -85,14 +85,24 @@ env:
 
 ### As Files
 
-Each key becomes a file, with the value as its content:
+Each key becomes a file, with the value as its content. The volume goes in the Pod, and `volumeMounts` makes it available in the container:
 
 ```yaml
-volumes:
-  - name: app-secret-volume
-    secret:
-      secretName: app-secret
+spec:
+  containers:
+    - name: simple-webapp-color
+      image: simple-webapp-color
+      volumeMounts:
+        - name: app-secret-volume
+          mountPath: /etc/app-secrets
+          readOnly: true
+  volumes:
+    - name: app-secret-volume
+      secret:
+        secretName: app-secret
 ```
+
+Here, the user is in `/etc/app-secrets/DB_USER`.
 
 > [!warning] Base64 is not encryption
 > Anyone who can read the Secret can read the values.

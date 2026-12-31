@@ -87,7 +87,9 @@ openssl verify -CAfile ca.crt admin.crt
 | `O` (organization) | The **group**. `system:masters` has full access to the cluster |
 
 > [!warning] `O`, not `OU`
-> Some examples write the group in `OU`. Kubernetes reads the groups from `O`, so with `OU` the user has no group and no permissions.
+> Some examples write the group in `OU`. Kubernetes reads the groups from `O`, so with `OU` the user is not in the group we wanted.
+>
+> The user can still log in, is always in the `system:authenticated` group, and keeps any permissions given directly to their name.
 
 ### The Other Components
 

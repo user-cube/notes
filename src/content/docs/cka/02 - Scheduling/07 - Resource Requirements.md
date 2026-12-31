@@ -96,7 +96,7 @@ For memory, the fields are the same, with values such as `1Gi`.
 
 ## ResourceQuota: Total for the Namespace
 
-Limits what all the Pods of a namespace can request and use together:
+Limits the **sum of the requests and limits** that the Pods of a namespace declare:
 
 ```yaml
 apiVersion: v1
@@ -110,3 +110,12 @@ spec:
     limits.cpu: 10
     limits.memory: 10Gi
 ```
+
+- If a new Pod, or a change to one, goes over the quota, the API refuses it with a `403 Forbidden` error
+- With a quota for CPU or memory, each Pod has to declare those values, or get them from a LimitRange. Otherwise, it can be refused
+
+> [!note] It does not measure the real use
+> The quota only looks at the declared values. While the Pods run, it is still the limit of each container that counts: there is no throttling or `OOMKilled` for the namespace as a whole.
+
+> [!tip] A Deployment with missing Pods?
+> The Deployment is created, but its Pods may be refused by the quota. See the events with `kubectl describe replicaset`, and the quota with `kubectl describe resourcequota`.

@@ -59,6 +59,10 @@ spec:
 | `ingress.from` | Who can connect |
 | `ingress.ports` | To which port and protocol |
 
+- `name: api-pod` is a **label**, not the name of the Pod
+- Without a `namespaceSelector`, `podSelector` only selects Pods in the **same namespace** as the policy
+- If the API Pods have egress policies, those also have to allow this connection
+
 ```bash
 kubectl create -f db-policy.yaml
 kubectl get networkpolicies

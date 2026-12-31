@@ -73,7 +73,7 @@ It is in the `status` of the object, in base64:
 kubectl get csr jane -o jsonpath='{.status.certificate}' | base64 --decode > jane.crt
 ```
 
-The user can now access the cluster, but has no permissions yet. Give them with [[09 - Role-Based Access Control|RBAC]].
+The user can now access the cluster, but has no permissions of their own yet. Give them with [[09 - Role-Based Access Control|RBAC]].
 
 ## Who Does the Work
 

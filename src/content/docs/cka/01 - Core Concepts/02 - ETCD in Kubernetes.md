@@ -35,7 +35,13 @@ By default, Kubernetes resource data is stored under the `/registry/` prefix, gr
 | **kubeadm** | As a Pod in the `kube-system` namespace |
 | **Manual** | You download the binary and run it as a service |
 
-In a manual installation, the most important option is `--advertise-client-urls`: the address that etcd gives to its clients, which the API server has to use. By default, it uses port 2379.
+In a manual installation, three options connect etcd and the API server. The default port is 2379:
+
+| Where | Option | What it is |
+|---|---|---|
+| etcd | `--listen-client-urls` | Where etcd accepts connections from clients |
+| etcd | `--advertise-client-urls` | The addresses that etcd tells its clients to use. Changing it does not change where etcd listens |
+| API server | `--etcd-servers` | The addresses the API server connects to. It has to be able to reach them, but they do not need to be the same as the advertised ones |
 
 To list the keys on a kubeadm cluster, run `etcdctl` inside the etcd Pod:
 
